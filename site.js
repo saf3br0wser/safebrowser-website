@@ -352,6 +352,51 @@ document.querySelectorAll('[data-demo]').forEach(el => {
   }
 });
 
+/* versions explorer */
+const vx = document.querySelector('.vx'), vjson = document.getElementById('vdata');
+if (vx && vjson) {
+  const data = JSON.parse(vjson.textContent);
+  const nodes = [...vx.querySelectorAll('.vn')], chips = [...vx.querySelectorAll('.vc')];
+  const q = c => vx.querySelector(c);
+  const main = q('.vmain'), fill = q('.vfill'), arc = q('.arc'), countEl = q('.vcount'), bar = q('.vbar i');
+  const total = chips.length;
+  let at = -1, shown = 0, auto = true;
+  const STATE = { cur: 'Newest version · available now', plan: 'Planned · in development', future: 'Future' };
+  function show(i) {
+    const d = data[i], prev = at; at = i;
+    nodes.forEach((n, k) => { n.classList.toggle('sel', k === i); n.classList.toggle('past', k < i); n.setAttribute('aria-pressed', k === i); });
+    fill.style.width = (i / (data.length - 1) * 100) + '%';
+    main.classList.add('swap');
+    setTimeout(() => {
+      const st = q('.vstate'); st.textContent = STATE[d.c] || 'Released'; st.className = 'vstate ' + d.c;
+      const num = q('.vnum'); num.textContent = d.v; num.className = 'vnum ' + d.c;
+      q('.vname').textContent = d.name; q('.vdesc').textContent = d.desc;
+      q('.vnew').innerHTML = d.new.map((x, k) => `<span style="animation-delay:${k * 90}ms">${x}</span>`).join('');
+      main.classList.remove('swap');
+    }, still ? 0 : 180);
+    q('.vsites').textContent = d.sites;
+    q('.vtime').textContent = d.time ? String(d.time).replace('.', '.') + ' s' : '–';
+    bar.style.width = d.time ? (d.time / 8.1 * 100) + '%' : '0';
+    bar.classList.toggle('slow', d.time > 5);
+    arc.style.strokeDasharray = (d.count / total * 100) + ' 100';
+    const from = shown, to = d.count, t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 600); countEl.textContent = Math.round(from + (to - from) * p); if (p < 1) requestAnimationFrame(step); };
+    if (still) countEl.textContent = to; else requestAnimationFrame(step);
+    shown = to;
+    chips.forEach(c => {
+      const on = c.dataset.v.includes(String(i)), was = prev >= 0 && c.dataset.v.includes(String(prev));
+      c.classList.toggle('on', on); c.classList.toggle('soon', on && i >= 5);
+      c.classList.remove('fresh'); if (on && !was && !still) { void c.offsetWidth; c.classList.add('fresh'); }
+    });
+  }
+  nodes.forEach(n => n.addEventListener('click', () => { auto = false; show(+n.dataset.i); }));
+  if (still) show(4);
+  else {
+    show(0);
+    loop(vx, async () => { await wait(4300); if (auto) show((at + 1) % data.length); });
+  }
+}
+
 if (still) {
   document.querySelectorAll('[data-demo=trend] .fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
   document.querySelectorAll('[data-demo=trend] [data-x]').forEach(r => r.classList.add('x'));
