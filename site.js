@@ -79,7 +79,7 @@ if (hero) {
   const tabs = [...document.querySelectorAll('.dtabs button')];
   const cap = document.querySelector('.dcap');
   const CAPS = {
-    urls: 'SquareOpener: your saved sites open in a small square. Tap outside to close it.',
+    urls: 'SquareOpener: your saved sites open in a small square, not saved to your browser history. Tap outside to close it.',
     express: 'Express URLs: type an address or a search and go. Nothing is saved.',
     trend: 'Trending URLs: the most opened sites. Every site is checked on your iPad first, and the ones that don\'t work are removed.',
     fast: 'FastOpener: SafeBrowser remembers the app you came from and takes you back.',
@@ -132,13 +132,17 @@ if (hero) {
       await w(1000);
     }
     async function openRow(sel, paneName) { const r = $(sel); await tap(r); r.classList.add('hit'); await w(250); pane(paneName); await w(800); }
-    async function square(url, msg) {
+    async function square(url, msg, pre, after) {
       addr.textContent = url;
       sheet.classList.remove('open'); sqv.classList.add('open', 'play'); leave();
-      await w(1200); say(msg); await w(1800);
+      await w(1200);
+      if (pre) { say(pre); await w(2600); }
+      say(msg); await w(1800);
       await tapXY(pad.clientWidth * .12, pad.clientHeight * .62);
       sqv.classList.remove('open'); dim.classList.remove('on'); hint.classList.remove('on');
-      await w(500); leave(); await w(1200);
+      await w(500); leave();
+      if (after) { say(after); await w(2200); hint.classList.remove('on'); }
+      await w(1200);
     }
 
     const S = {
@@ -146,7 +150,7 @@ if (hero) {
         await openSB();
         await openRow('[data-t=urls]', 'sites');
         const site = $('[data-t=site]'); await tap(site); site.classList.add('hit'); await w(250);
-        await square('wikipedia.org', 'Tap outside the square to close it');
+        await square('wikipedia.org', 'Tap outside the square to close it', 'Not saved to your browser history. No trace.', 'Gone, and nothing in your history');
       },
       async express() {
         await openSB();
@@ -290,6 +294,22 @@ document.querySelectorAll('[data-demo]').forEach(el => {
     });
   }
 
+  if (kind === 'hist') {
+    const pill = el.querySelector('.hpill'), hu = el.querySelector('.hu'), list = el.querySelector('.hlist'), cap = el.querySelector('.fo-caption');
+    loop(el, async () => {
+      for (const u of ['wikipedia.org', 'youtube.com', 'khanacademy.org']) {
+        pill.className = 'hpill'; list.classList.remove('flash'); hu.textContent = u;
+        await wait(80); pill.classList.add('in'); cap.textContent = u + ' is open in the square.';
+        await wait(1900);
+        cap.textContent = 'One tap outside closes it…';
+        pill.classList.add('drop'); await wait(650);
+        pill.classList.add('gone'); list.classList.add('flash');
+        cap.textContent = '…and your history is still empty.';
+        await wait(2000);
+      }
+    });
+  }
+
   if (kind === 'square') {
     const box = el.querySelector('.sqd'), dot = el.querySelector('.sqd-tap'), cap = el.querySelector('.fo-caption');
     loop(el, async () => {
@@ -306,5 +326,6 @@ document.querySelectorAll('[data-demo]').forEach(el => {
 if (still) {
   document.querySelectorAll('[data-demo=trend] .fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
   document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
+  document.querySelectorAll('.hpill').forEach(p => p.classList.add('in'));
 }
 }

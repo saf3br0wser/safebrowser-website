@@ -478,3 +478,18 @@ html{scroll-behavior:auto}
 .trow em.pop{color:var(--muted);font-weight:500;animation:tpop 400ms var(--spring)}
 @keyframes tin{from{opacity:0;transform:translateX(calc(var(--u) * 2))}}
 @keyframes tpop{50%{transform:scale(1.6);color:var(--green-ink)}}
+
+/* ---------- privacy: history demo ---------- */
+.hclock{width:34px;height:34px;padding:6px;border-radius:50%;box-shadow:0 0 0 1px var(--line);fill:none;stroke:var(--green-ink);stroke-width:2.2;stroke-linecap:round}
+.hpill{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:var(--green-soft);font-weight:600;opacity:0;transform:translateY(-12px) scale(.96);transition:transform 600ms var(--ease),opacity 400ms var(--ease)}
+.hpill small{margin-left:auto;color:var(--muted);font-weight:400;font-size:13px}
+.hdot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+.hpill.in{opacity:1;transform:none}
+.hpill.drop{transform:translateY(46px) scale(.9)}
+.hpill.gone{opacity:0;transform:translateY(64px) scale(.5)}
+.hlist{margin-top:30px;border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:16px 18px;transition:box-shadow 300ms}
+.hlist b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hnone{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.hnone svg{width:20px;height:20px;fill:none;stroke:var(--green-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hlist.flash{box-shadow:0 0 0 2px var(--green),0 0 0 8px rgba(48,201,99,.18)}
+.ticks li span{display:block}
