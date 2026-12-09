@@ -422,3 +422,43 @@ html{scroll-behavior:auto}
 .sqd-sq .art{padding:12px;gap:8px}
 .sqd-sq .art .img{height:60px}
 .sqd-tap{position:absolute;left:14%;top:70%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px #fff;opacity:0}
+
+/* ---------- hero feature buttons ---------- */
+.dtabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px;margin:clamp(36px,5vw,56px) auto 0}
+.dtabs button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:500;color:var(--night-ink);background:#1A212B;border:0;box-shadow:inset 0 0 0 1px var(--night-line);padding:6px 16px 6px 6px;border-radius:99px;cursor:pointer;transition:background 200ms var(--ease),color 200ms,box-shadow 200ms,transform 200ms var(--ease);white-space:nowrap}
+.dtabs button:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+.dtabs button:active{transform:scale(.96)}
+.dtabs button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.dtabs button[aria-pressed=true]{background:var(--green);color:var(--on-green);box-shadow:0 6px 20px rgba(48,201,99,.35)}
+.dtabs img{width:30px;height:30px;border-radius:50%}
+.dcap{color:var(--night-muted);font-size:15px;margin:14px auto 0;max-width:640px;min-height:1.6em}
+.hero .ipad{margin-top:22px}
+
+/* ---------- extra demo panes inside the iPad ---------- */
+.xfield{display:flex;align-items:center;gap:calc(var(--u) * 1);background:var(--tint);border-radius:calc(var(--u) * 1.4);padding:calc(var(--u) * 1.4) calc(var(--u) * 1.6);font-size:calc(var(--u) * 1.8);min-height:calc(var(--u) * 5.4)}
+.xfield svg{width:calc(var(--u) * 2.2);height:calc(var(--u) * 2.2);stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;flex:none}
+.xcaret{display:inline-block;width:2px;height:calc(var(--u) * 2.2);background:var(--green);animation:blink 1s steps(1) infinite}
+.xgo{margin-top:calc(var(--u) * 1.6);text-align:center;background:var(--green);color:var(--on-green);font-weight:600;font-size:calc(var(--u) * 1.7);border-radius:calc(var(--u) * 1.4);padding:calc(var(--u) * 1.3);transition:transform 200ms}
+.xgo.hit{transform:scale(.96)}
+.xnote{font-size:calc(var(--u) * 1.3);color:var(--muted);margin-top:calc(var(--u) * 1.2);text-align:center}
+.trow{display:grid;grid-template-columns:calc(var(--u) * 15) minmax(0,1fr) calc(var(--u) * 2);gap:calc(var(--u) * 1.2);align-items:center;font-size:calc(var(--u) * 1.6);padding:calc(var(--u) * .9) calc(var(--u) * .8);border-radius:calc(var(--u) * 1.2);transition:background 200ms}
+.trow .tb{display:block;height:calc(var(--u) * 1.2);border-radius:calc(var(--u) * 1);background:var(--tint);overflow:hidden}
+.trow .tb i{display:block;height:100%;width:0;background:var(--green);border-radius:calc(var(--u) * 1);transition:width 900ms var(--ease)}
+.trow em{font-style:normal;color:var(--muted);font-size:calc(var(--u) * 1.3);text-align:right}
+.trow.hit{background:var(--green-soft)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u) * 1.2)}
+.pc{background:var(--tint);border-radius:calc(var(--u) * 1.8);padding:calc(var(--u) * 1.8) calc(var(--u) * 1);text-align:center;transition:box-shadow 250ms,transform 300ms var(--spring)}
+.pc.on{box-shadow:inset 0 0 0 calc(var(--u) * .3) var(--green);transform:translateY(calc(var(--u) * -.5))}
+.pc .av{width:calc(var(--u) * 5.4);height:calc(var(--u) * 5.4);font-size:calc(var(--u) * 2);margin:0 auto calc(var(--u) * 1)}
+.pc:nth-child(2) .av{background:#7FD9A0}
+.pc:nth-child(3) .av{background:#BDE9CC}
+.pc b{display:block;font-size:calc(var(--u) * 1.6)}
+.pc small{font-size:calc(var(--u) * 1.2);color:var(--muted)}
+.pdots{display:flex;justify-content:center;gap:calc(var(--u) * 1);margin-top:calc(var(--u) * 2.4)}
+.pdots i{width:calc(var(--u) * 1.4);height:calc(var(--u) * 1.4);border-radius:50%;background:var(--line);transition:background 200ms}
+.pdots i.f{background:var(--green)}
+.appview{position:absolute;inset:0;z-index:2;background:#FFFDF2;color:#2B2B2B;transform:scale(.1);opacity:0;transform-origin:var(--ox,10%) var(--oy,15%);transition:transform 450ms var(--ease),opacity 300ms var(--ease);pointer-events:none}
+.appview.open{transform:none;opacity:1}
+.appview .nbar{height:calc(var(--u) * 8);background:#F5C400;display:flex;align-items:flex-end;padding:0 calc(var(--u) * 3) calc(var(--u) * 1.4);font-weight:700;font-size:calc(var(--u) * 2.4);color:#5B4A00}
+.appview .ntext{padding:calc(var(--u) * 3) calc(var(--u) * 4);font-size:calc(var(--u) * 2);line-height:1.7;white-space:pre-wrap}
+@media (max-width:600px){.dtabs button{font-size:14px;padding:5px 12px 5px 5px}.dtabs img{width:26px;height:26px}}

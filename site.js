@@ -67,78 +67,152 @@ document.querySelectorAll('.pad').forEach(pad => {
   if ('ResizeObserver' in window) new ResizeObserver(set).observe(pad); else addEventListener('resize', set);
 });
 
-/* a finger that moves to a point, presses and leaves a ripple */
-function makeTapper(box) {
-  const finger = box.querySelector('.finger');
-  const park = () => {
-    finger.style.transition = 'none';
-    finger.style.left = '62%'; finger.style.top = '112%';
-    void finger.offsetWidth;
-    finger.style.transition = '';
-  };
-  const at = el => {
-    const a = box.getBoundingClientRect(), r = el.getBoundingClientRect();
-    return [r.left - a.left + r.width / 2, r.top - a.top + r.height / 2];
-  };
-  async function tapXY(x, y) {
-    finger.style.left = x + 'px'; finger.style.top = y + 'px';
-    await wait(720);
-    if (finger.animate) finger.animate([{ transform: 'scale(1)' }, { transform: 'scale(.72)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
-    const ring = document.createElement('span');
-    ring.className = 'ring';
-    ring.style.left = x + 'px'; ring.style.top = y + 'px';
-    box.appendChild(ring);
-    if (ring.animate) ring.animate([{ transform: 'scale(.5)', opacity: .95 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => ring.remove();
-    else setTimeout(() => ring.remove(), 650);
-    await wait(240);
-  }
-  return { park, tapXY, tap: el => tapXY(...at(el)), leave: () => { finger.style.top = '112%'; } };
-}
-
-/* hero: iPad home screen → SafeBrowser menu → Your URLs → site in the square → tap outside closes it */
+/* hero: iPad home screen with five feature previews, chosen by the buttons above it */
 const hero = document.getElementById('heroPad');
 if (hero) {
   const pad = hero.querySelector('.pad');
-  const t = makeTapper(pad);
   const $ = q => pad.querySelector(q);
-  const dim = $('.dim'), sheet = $('.msheet'), sqv = $('.sqv'), hint = $('.hint');
-  const menu = $('[data-p=menu]'), sites = $('[data-p=sites]');
-  const reset = () => {
-    dim.classList.remove('on'); sheet.classList.remove('open'); sqv.classList.remove('open', 'play'); hint.classList.remove('on');
-    menu.className = 'pane'; sites.className = 'pane off';
-    pad.querySelectorAll('.hit').forEach(h => h.classList.remove('hit'));
+  const finger = $('.finger');
+  const dim = $('.dim'), sheet = $('.msheet'), sqv = $('.sqv'), hint = $('.hint'), app = $('.appview');
+  const title = $('.mt'), vtag = $('.mv'), addr = sqv.querySelector('.addr'), xt = $('.xt'), notes = app.querySelector('.ntext');
+  const panes = [...pad.querySelectorAll('.pane')];
+  const tabs = [...document.querySelectorAll('.dtabs button')];
+  const cap = document.querySelector('.dcap');
+  const CAPS = {
+    urls: 'SquareOpener: your saved sites open in a small square. Tap outside to close it.',
+    express: 'Express URLs: type an address or a search and go. Nothing is saved.',
+    trend: 'Trending URLs: the most opened sites, tested on your iPad before they show.',
+    fast: 'FastOpener: SafeBrowser remembers the app you came from and takes you back.',
+    prof: 'Profiles: everyone on the iPad gets their own SafeBrowser, with an optional password.'
   };
-  t.park();
-  loop(hero, async () => {
-    reset();
-    await wait(900);
-    const icon = $('[data-t=sb]');
-    await t.tap(icon.querySelector('i'));
-    icon.classList.add('down'); await wait(160); icon.classList.remove('down');
-    dim.classList.add('on'); sheet.classList.add('open');
-    await wait(1100);
-    const row = $('[data-t=urls]');
-    await t.tap(row); row.classList.add('hit');
-    await wait(250);
-    menu.className = 'pane left'; sites.className = 'pane';
-    await wait(1000);
-    const site = $('[data-t=site]');
-    await t.tap(site); site.classList.add('hit');
-    await wait(250);
-    sheet.classList.remove('open');
-    sqv.classList.add('open', 'play');
-    t.leave();
-    await wait(1300);
-    hint.classList.add('on');
-    await wait(1700);
-    const w = pad.clientWidth, h = pad.clientHeight;
-    await t.tapXY(w * .12, h * .62);
-    sqv.classList.remove('open'); dim.classList.remove('on'); hint.classList.remove('on');
-    await wait(500);
-    t.leave();
-    await wait(1600);
+  const ORDER = ['urls', 'express', 'trend', 'fast', 'prof'];
+  let gen = 0, auto = true;
+  const STOP = {};
+
+  const park = () => { finger.style.transition = 'none'; finger.style.left = '62%'; finger.style.top = '112%'; void finger.offsetWidth; finger.style.transition = ''; };
+  const leave = () => { finger.style.top = '112%'; };
+  const pane = name => panes.forEach(p => {
+    if (p.dataset.p === name) p.className = 'pane';
+    else if (p.className === 'pane') p.className = 'pane left';
   });
-  if (still) { dim.classList.add('on'); sqv.classList.add('open'); }
+  const say = t => { hint.textContent = t; hint.classList.add('on'); };
+  function reset() {
+    [dim, hint].forEach(e => e.classList.remove('on'));
+    sheet.classList.remove('open'); sqv.classList.remove('open', 'play'); app.classList.remove('open');
+    panes.forEach(p => { p.className = p.dataset.p === 'menu' ? 'pane' : 'pane off'; });
+    pad.querySelectorAll('.hit,.on.pc,.f').forEach(e => e.classList.remove('hit', 'on', 'f'));
+    pad.querySelectorAll('.tb i').forEach(i => { i.style.width = '0'; });
+    title.textContent = 'SafeBrowser'; vtag.textContent = '5.3.2'; xt.textContent = ''; notes.textContent = '';
+    park();
+  }
+
+  async function run(name) {
+    const my = ++gen;
+    const w = ms => wait(ms).then(() => { if (my !== gen) throw STOP; });
+    const at = el => { const a = pad.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - a.left + r.width / 2, r.top - a.top + r.height / 2]; };
+    async function tapXY(x, y) {
+      finger.style.left = x + 'px'; finger.style.top = y + 'px';
+      await w(720);
+      if (finger.animate) finger.animate([{ transform: 'scale(1)' }, { transform: 'scale(.72)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+      const ring = document.createElement('span');
+      ring.className = 'ring'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
+      pad.appendChild(ring);
+      if (ring.animate) ring.animate([{ transform: 'scale(.5)', opacity: .95 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => ring.remove();
+      else setTimeout(() => ring.remove(), 650);
+      await w(240);
+    }
+    const tap = el => tapXY(...at(el));
+    async function openSB(firstPane = 'menu') {
+      const icon = $('[data-t=sb]');
+      await tap(icon.querySelector('i'));
+      icon.classList.add('down'); await w(160); icon.classList.remove('down');
+      panes.forEach(p => { p.className = p.dataset.p === firstPane ? 'pane' : 'pane off'; });
+      dim.classList.add('on'); sheet.classList.add('open');
+      await w(1000);
+    }
+    async function openRow(sel, paneName) { const r = $(sel); await tap(r); r.classList.add('hit'); await w(250); pane(paneName); await w(800); }
+    async function square(url, msg) {
+      addr.textContent = url;
+      sheet.classList.remove('open'); sqv.classList.add('open', 'play'); leave();
+      await w(1200); say(msg); await w(1800);
+      await tapXY(pad.clientWidth * .12, pad.clientHeight * .62);
+      sqv.classList.remove('open'); dim.classList.remove('on'); hint.classList.remove('on');
+      await w(500); leave(); await w(1200);
+    }
+
+    const S = {
+      async urls() {
+        await openSB();
+        await openRow('[data-t=urls]', 'sites');
+        const site = $('[data-t=site]'); await tap(site); site.classList.add('hit'); await w(250);
+        await square('wikipedia.org', 'Tap outside the square to close it');
+      },
+      async express() {
+        await openSB();
+        await openRow('.mrow:nth-child(2)', 'express');
+        for (const ch of 'weather tomorrow') { xt.textContent += ch; await w(75); }
+        await w(300);
+        const go = $('.xgo'); await tap(go); go.classList.add('hit'); await w(200);
+        await square('google.com/search?q=weather+tomorrow', 'Nothing is saved. Tap outside to close');
+      },
+      async trend() {
+        await openSB();
+        await openRow('.mrow:nth-child(3)', 'trend');
+        for (const i of pad.querySelectorAll('.tb i')) { i.style.width = i.dataset.w + '%'; await w(160); }
+        await w(900);
+        const row = $('[data-t=tsite]'); await tap(row); row.classList.add('hit'); await w(250);
+        await square('khanacademy.org', 'Tested on this iPad before it was shown');
+      },
+      async fast() {
+        const ic = $('.grid .appi i'), a = pad.getBoundingClientRect(), r = ic.getBoundingClientRect();
+        app.style.setProperty('--ox', ((r.left + r.width / 2 - a.left) / a.width * 100) + '%');
+        app.style.setProperty('--oy', ((r.top + r.height / 2 - a.top) / a.height * 100) + '%');
+        app.classList.add('open'); say('You are writing in Notes');
+        for (const ch of 'Shopping list\n- apples\n- bread\n- ') { notes.textContent += ch; await w(60); }
+        await w(500);
+        hint.classList.remove('on'); app.classList.remove('open');
+        await w(700);
+        await openSB();
+        const row = $('.mrow:nth-child(4)'); await tap(row); row.classList.add('hit'); await w(300);
+        sheet.classList.remove('open'); dim.classList.remove('on'); leave();
+        await w(250);
+        app.classList.add('open');
+        await w(500); say('Back in Notes with one tap');
+        for (const ch of 'milk') { notes.textContent += ch; await w(90); }
+        await w(2000);
+        hint.classList.remove('on'); app.classList.remove('open');
+        await w(1000);
+      },
+      async prof() {
+        title.textContent = 'Choose a profile'; vtag.textContent = '3 profiles';
+        await openSB('prof');
+        const sam = $('[data-t=sam]'); await tap(sam); sam.classList.add('on'); leave();
+        for (const d of pad.querySelectorAll('.pdots i')) { await w(260); d.classList.add('f'); }
+        await w(500);
+        title.textContent = 'SafeBrowser'; vtag.textContent = 'Sam'; pane('menu');
+        say('Sam\'s own sites, stats and settings');
+        await w(2400);
+        hint.classList.remove('on'); sheet.classList.remove('open'); dim.classList.remove('on');
+        await w(1200);
+      }
+    };
+
+    tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.s === name));
+    if (cap) cap.textContent = CAPS[name];
+    reset();
+    try {
+      await onScreen(hero);
+      await w(700);
+      await S[name]();
+    } catch (e) { if (e !== STOP) console.error(e); return; }
+    if (my === gen) run(auto ? ORDER[(ORDER.indexOf(name) + 1) % ORDER.length] : name);
+  }
+
+  if (!still) tabs.forEach(b => b.addEventListener('click', () => { auto = false; run(b.dataset.s); }));
+  if (visIO) visIO.observe(hero);
+  park();
+  if (still) { dim.classList.add('on'); sqv.classList.add('open'); tabs.forEach(b => b.addEventListener('click', () => { if (cap) cap.textContent = CAPS[b.dataset.s]; tabs.forEach(t => t.setAttribute('aria-pressed', t === b)); })); }
+  else wait(300).then(() => run('urls'));
 }
 
 /* feature demos */
