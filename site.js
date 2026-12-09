@@ -81,7 +81,7 @@ if (hero) {
   const CAPS = {
     urls: 'SquareOpener: your saved sites open in a small square. Tap outside to close it.',
     express: 'Express URLs: type an address or a search and go. Nothing is saved.',
-    trend: 'Trending URLs: the most opened sites, tested on your iPad before they show.',
+    trend: 'Trending URLs: the most opened sites. Every site is checked on your iPad first, and the ones that don\'t work are removed.',
     fast: 'FastOpener: SafeBrowser remembers the app you came from and takes you back.',
     prof: 'Profiles: everyone on the iPad gets their own SafeBrowser, with an optional password.'
   };
@@ -102,6 +102,7 @@ if (hero) {
     panes.forEach(p => { p.className = p.dataset.p === 'menu' ? 'pane' : 'pane off'; });
     pad.querySelectorAll('.hit,.on.pc,.f').forEach(e => e.classList.remove('hit', 'on', 'f'));
     pad.querySelectorAll('.tb i').forEach(i => { i.style.width = '0'; });
+    pad.querySelectorAll('.trow').forEach(r => { r.classList.remove('chk', 'ok', 'x', 'gone'); const em = r.querySelector('em'); em.textContent = r.dataset.r; em.classList.remove('pop'); });
     title.textContent = 'SafeBrowser'; vtag.textContent = '5.3.2'; xt.textContent = ''; notes.textContent = '';
     park();
   }
@@ -158,10 +159,26 @@ if (hero) {
       async trend() {
         await openSB();
         await openRow('.mrow:nth-child(3)', 'trend');
-        for (const i of pad.querySelectorAll('.tb i')) { i.style.width = i.dataset.w + '%'; await w(160); }
-        await w(900);
+        leave();
+        const rows = [...pad.querySelectorAll('.trow')];
+        for (const i of pad.querySelectorAll('.tb i')) { i.style.width = i.dataset.w + '%'; await w(110); }
+        await w(500);
+        say('Checking every site on this iPad…');
+        for (const r of rows) {
+          const em = r.querySelector('em');
+          r.classList.add('chk'); em.textContent = ''; await w(420);
+          if (r.dataset.x) {
+            r.classList.add('x'); em.textContent = '✕'; await w(1100);
+            r.classList.add('gone'); await w(500);
+          } else { r.classList.add('ok'); em.textContent = '✓'; await w(90); }
+        }
+        await w(300);
+        let n = 0;
+        for (const r of rows) if (!r.dataset.x) { const em = r.querySelector('em'); em.textContent = ++n; em.classList.add('pop'); }
+        say('2 sites removed: only working sites are shown');
+        await w(1900);
         const row = $('[data-t=tsite]'); await tap(row); row.classList.add('hit'); await w(250);
-        await square('khanacademy.org', 'Tested on this iPad before it was shown');
+        await square('khanacademy.org', 'Tap outside the square to close it');
       },
       async fast() {
         const ic = $('.grid .appi i'), a = pad.getBoundingClientRect(), r = ic.getBoundingClientRect();
