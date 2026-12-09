@@ -493,3 +493,23 @@ html{scroll-behavior:auto}
 .hnone svg{width:20px;height:20px;fill:none;stroke:var(--green-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hlist.flash{box-shadow:0 0 0 2px var(--green),0 0 0 8px rgba(48,201,99,.18)}
 .ticks li span{display:block}
+
+/* ---------- FastOpener: banner + second app ---------- */
+.av2{background:#1C1C24;color:#fff}
+.av2 .nbar{background:#FA2D48;color:#fff}
+.mplay{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u) * .8);padding-top:calc(var(--u) * 5)}
+.mplay .cover{width:calc(var(--u) * 20);height:calc(var(--u) * 20);border-radius:calc(var(--u) * 2);background:linear-gradient(135deg,#FA2D48,#7B2CF5)}
+.mplay b{font-size:calc(var(--u) * 2.2);margin-top:calc(var(--u) * 1.4)}
+.mplay small{font-size:calc(var(--u) * 1.5);color:#AAB}
+.mbar{width:calc(var(--u) * 36);height:calc(var(--u) * .6);background:#444;border-radius:calc(var(--u) * 1);overflow:hidden;margin-top:calc(var(--u) * 2)}
+.mbar i{display:block;height:100%;width:35%;background:#fff}
+.fbn{position:absolute;left:50%;top:calc(var(--u) * 4.5);z-index:7;display:flex;align-items:center;gap:calc(var(--u) * 1.4);padding:calc(var(--u) * 1.1) calc(var(--u) * 2.6) calc(var(--u) * 1.1) calc(var(--u) * 1.1);border-radius:calc(var(--u) * 2.4);background:rgba(255,255,255,.97);color:#202C24;box-shadow:0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0,0,0,.35);transform:translate(-50%,calc(var(--u) * -16));transition:transform 550ms var(--spring);white-space:nowrap}
+.fbn.on{transform:translate(-50%,0)}
+.fbn.hit{transform:translate(-50%,0) scale(.94)}
+.fbn img{width:calc(var(--u) * 4.4);height:calc(var(--u) * 4.4);border-radius:50%}
+.fbn b{display:block;font-size:calc(var(--u) * 1.6)}
+.fbn small{font-size:calc(var(--u) * 1.4);color:#5E6B62}
+.fbm{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:18px auto 0;padding:8px 18px 8px 8px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(14,17,24,.14);font-weight:600;font-size:15px;opacity:0;transform:translateY(-14px) scale(.95);transition:opacity 300ms,transform 450ms var(--spring)}
+.fbm.on{opacity:1;transform:none}
+.fbm.hit{transform:scale(.94)}
+.fbm img{width:30px;height:30px;border-radius:50%}

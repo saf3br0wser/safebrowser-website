@@ -73,7 +73,7 @@ if (hero) {
   const pad = hero.querySelector('.pad');
   const $ = q => pad.querySelector(q);
   const finger = $('.finger');
-  const dim = $('.dim'), sheet = $('.msheet'), sqv = $('.sqv'), hint = $('.hint'), app = $('.appview');
+  const dim = $('.dim'), sheet = $('.msheet'), sqv = $('.sqv'), hint = $('.hint'), app = $('.appview'), av2 = $('.av2'), fbn = $('.fbn');
   const title = $('.mt'), vtag = $('.mv'), addr = sqv.querySelector('.addr'), xt = $('.xt'), notes = app.querySelector('.ntext');
   const panes = [...pad.querySelectorAll('.pane')];
   const tabs = [...document.querySelectorAll('.dtabs button')];
@@ -82,7 +82,7 @@ if (hero) {
     urls: 'SquareOpener: your saved sites open in a small square, not saved to your browser history. Tap outside to close it.',
     express: 'Express URLs: type an address or a search and go. Nothing is saved.',
     trend: 'Trending URLs: the most opened sites. Every site is checked on your iPad first, and the ones that don\'t work are removed.',
-    fast: 'FastOpener: SafeBrowser remembers the app you came from and takes you back.',
+    fast: 'FastOpener: SafeBrowser remembers your app and shows a small banner. Use your iPad freely, then tap the banner to go back.',
     prof: 'Profiles: everyone on the iPad gets their own SafeBrowser, with an optional password.'
   };
   const ORDER = ['urls', 'express', 'trend', 'fast', 'prof'];
@@ -98,7 +98,7 @@ if (hero) {
   const say = t => { hint.textContent = t; hint.classList.add('on'); };
   function reset() {
     [dim, hint].forEach(e => e.classList.remove('on'));
-    sheet.classList.remove('open'); sqv.classList.remove('open', 'play'); app.classList.remove('open');
+    sheet.classList.remove('open'); sqv.classList.remove('open', 'play'); app.classList.remove('open'); av2.classList.remove('open'); fbn.classList.remove('on', 'hit');
     panes.forEach(p => { p.className = p.dataset.p === 'menu' ? 'pane' : 'pane off'; });
     pad.querySelectorAll('.hit,.on.pc,.f').forEach(e => e.classList.remove('hit', 'on', 'f'));
     pad.querySelectorAll('.tb i').forEach(i => { i.style.width = '0'; });
@@ -185,9 +185,14 @@ if (hero) {
         await square('khanacademy.org', 'Tap outside the square to close it');
       },
       async fast() {
-        const ic = $('.grid .appi i'), a = pad.getBoundingClientRect(), r = ic.getBoundingClientRect();
-        app.style.setProperty('--ox', ((r.left + r.width / 2 - a.left) / a.width * 100) + '%');
-        app.style.setProperty('--oy', ((r.top + r.height / 2 - a.top) / a.height * 100) + '%');
+        const origin = (view, icon) => {
+          const a = pad.getBoundingClientRect(), r = icon.getBoundingClientRect();
+          view.style.setProperty('--ox', ((r.left + r.width / 2 - a.left) / a.width * 100) + '%');
+          view.style.setProperty('--oy', ((r.top + r.height / 2 - a.top) / a.height * 100) + '%');
+        };
+        const icons = [...pad.querySelectorAll('.grid .appi')];
+        const music = icons.find(x => x.textContent.trim() === 'Music') || icons[7];
+        origin(app, icons[0].querySelector('i')); origin(av2, music.querySelector('i'));
         app.classList.add('open'); say('You are writing in Notes');
         for (const ch of 'Shopping list\n- apples\n- bread\n- ') { notes.textContent += ch; await w(60); }
         await w(500);
@@ -196,9 +201,15 @@ if (hero) {
         await openSB();
         const row = $('.mrow:nth-child(4)'); await tap(row); row.classList.add('hit'); await w(300);
         sheet.classList.remove('open'); dim.classList.remove('on'); leave();
-        await w(250);
-        app.classList.add('open');
-        await w(500); say('Back in Notes with one tap');
+        await w(350);
+        fbn.classList.add('on'); say('Notes is remembered. Use your iPad freely');
+        await w(2200);
+        await tap(music.querySelector('i'));
+        av2.classList.add('open'); leave(); say('Listening to music, the banner stays');
+        await w(2400);
+        await tap(fbn); fbn.classList.add('hit'); await w(200);
+        fbn.classList.remove('on', 'hit'); av2.classList.remove('open'); app.classList.add('open'); leave();
+        await w(500); say('One tap on the banner: back in Notes');
         for (const ch of 'milk') { notes.textContent += ch; await w(90); }
         await w(2000);
         hint.classList.remove('on'); app.classList.remove('open');
@@ -273,11 +284,12 @@ document.querySelectorAll('[data-demo]').forEach(el => {
   });
 
   if (kind === 'fast') {
-    const [notes, sb] = el.querySelectorAll('.app'), cap = el.querySelector('.fo-caption');
+    const [notes, sb] = el.querySelectorAll('.app'), cap = el.querySelector('.fo-caption'), ban = el.querySelector('.fbm');
     loop(el, async () => {
-      notes.classList.add('on'); sb.classList.remove('on'); cap.textContent = 'You are writing in Notes and open SafeBrowser.'; await wait(2000);
-      notes.classList.remove('on'); sb.classList.add('on'); cap.textContent = 'SafeBrowser remembers Notes while you browse.'; await wait(2200);
-      sb.classList.remove('on'); notes.classList.add('on'); cap.textContent = 'One tap on FastOpener and you are back in Notes.'; await wait(2400);
+      ban.classList.remove('on'); notes.classList.add('on'); sb.classList.remove('on'); cap.textContent = 'You are writing in Notes and open SafeBrowser.'; await wait(2000);
+      notes.classList.remove('on'); sb.classList.add('on'); cap.textContent = 'You tap FastOpener: SafeBrowser remembers Notes.'; await wait(1600);
+      sb.classList.remove('on'); ban.classList.add('on'); cap.textContent = 'A small banner appears. Use your iPad freely.'; await wait(2400);
+      ban.classList.add('hit'); await wait(250); ban.classList.remove('on', 'hit'); notes.classList.add('on'); cap.textContent = 'Tap the banner any time and you are back in Notes.'; await wait(2400);
     });
   }
 
