@@ -60,6 +60,13 @@ document.querySelectorAll('.sparks').forEach(box => {
   }
 });
 
+/* size unit for the iPad mock-ups: --u = 1% of the screen width (works on every Safari version) */
+document.querySelectorAll('.pad').forEach(pad => {
+  const set = () => { const w = pad.clientWidth; pad.style.setProperty('--u', (w / 100) + 'px'); pad.classList.toggle('narrow', w < 520); };
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(pad); else addEventListener('resize', set);
+});
+
 /* a finger that moves to a point, presses and leaves a ripple */
 function makeTapper(box) {
   const finger = box.querySelector('.finger');
@@ -119,7 +126,6 @@ if (hero) {
     await t.tap(site); site.classList.add('hit');
     await wait(250);
     sheet.classList.remove('open');
-    await wait(200);
     sqv.classList.add('open', 'play');
     t.leave();
     await wait(1300);
