@@ -327,6 +327,35 @@ document.querySelectorAll('[data-demo]').forEach(el => {
     });
   }
 
+  if (kind === 'perm') {
+    const data = JSON.parse(el.querySelector('#pdata').textContent);
+    const al = el.querySelector('.palert'), dom = el.querySelector('.pdom'), all = el.querySelector('.pall'), ex = el.querySelector('.pexp');
+    const fin = el.querySelector('.pfinger'), scr = el.querySelector('.pscr'), done = [...el.querySelectorAll('.pdone span')];
+    loop(el, async () => {
+      done.forEach(d => d.classList.remove('ok'));
+      for (let k = 0; k < data.length; k++) {
+        const d = data[k];
+        ex.classList.remove('on'); al.className = 'palert'; dom.textContent = d.d;
+        await wait(350); al.classList.add('on');
+        await wait(1700);
+        const a = scr.getBoundingClientRect(), r = all.getBoundingClientRect();
+        fin.style.left = (r.left - a.left + r.width / 2) + 'px'; fin.style.top = (r.top - a.top + r.height / 2) + 'px';
+        await wait(700);
+        all.classList.add('hit');
+        if (fin.animate) fin.animate([{ transform: 'scale(1)' }, { transform: 'scale(.7)' }, { transform: 'scale(1)' }], { duration: 280 });
+        await wait(250);
+        all.classList.remove('hit'); al.classList.add('out'); fin.style.top = '115%';
+        el.querySelector('.pwho').textContent = d.who + ': ' + d.what;
+        el.querySelector('.pwhy').textContent = d.why;
+        el.querySelector('.psent').textContent = 'Sent: ' + d.sent;
+        await wait(250); ex.classList.add('on'); done[k].classList.add('ok');
+        await wait(3600);
+      }
+      ex.classList.remove('on');
+      await wait(1200);
+    });
+  }
+
   if (kind === 'hist') {
     const cmp = el.querySelector('.hcmp'), steps = [...el.querySelectorAll('.hsteps li')], cap = el.querySelector('.fo-caption');
     const step = (n, si, text) => { cmp.dataset.s = n; steps.forEach((li, k) => li.classList.toggle('on', k === si)); cap.textContent = text; };
@@ -402,5 +431,7 @@ if (still) {
   document.querySelectorAll('[data-demo=trend] [data-x]').forEach(r => r.classList.add('x'));
   document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
   document.querySelectorAll('.hcmp').forEach(c => { c.dataset.s = 4; });
+  document.querySelectorAll('.palert').forEach(a => a.classList.add('on'));
+  document.querySelectorAll('.pdone span').forEach(d => d.classList.add('ok'));
 }
 }

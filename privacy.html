@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=47a708fd">
+<link rel="stylesheet" href="style.css?v=0692a471">
 </head>
 <body>
 <header class="nav band">
@@ -45,6 +45,26 @@
   </div>
 </section>
 
+<section class="band tint" id="permissions">
+  <div class="wrap feat flip">
+    <div class="rv">
+      <span class="kicker">First start</span>
+      <h2>"Allow SafeBrowser to connect?" Yes, it's safe.</h2>
+      <p class="sub">The first time SafeBrowser goes online, the Shortcuts app asks for your permission, once for every website. That is not a virus warning. Apple asks this for every shortcut that uses the internet, so you always stay in control.</p>
+      <ul class="ticks"><li>Apple's own privacy check, built into Shortcuts</li><li>Each website is shown by name before anything is sent</li><li>Tap "Always Allow" once and it won't ask again</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo pdemo" data-demo="perm" aria-label="Demo: the Shortcuts permission prompt for each website SafeBrowser connects to, and what each connection does"><div class="pscr"><div class="palert"><b>Allow “SafeBrowser” to connect to “<span class="pdom">raw.githubusercontent.com</span>”?</b><small>Shortcuts asks this once for every website.</small><div class="pbtns"><span>Don’t Allow</span><span>Allow Once</span><span class="pall">Always Allow</span></div></div><div class="pexp"><div class="pshield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg></div><div><b class="pwho"></b><p class="pwhy"></p><small class="psent"></small></div></div><span class="pfinger"></span></div><div class="pdone"><span data-k="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>GitHub</span><span data-k="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>Supabase</span><span data-k="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>PostHog</span></div><script type="application/json" id="pdata">[{"d": "raw.githubusercontent.com", "who": "GitHub", "what": "Update check", "why": "Downloads the newest version number, so SafeBrowser can tell you when an update is out.", "sent": "Nothing about you"}, {"d": "urkpvydmhhhpvrkochek.supabase.co", "who": "Supabase", "what": "Trending URLs", "why": "Counts which sites are popular, so Trending can rank them.", "sent": "Only the domain of a site you open, for example wikipedia.org"}, {"d": "posthog.com", "who": "PostHog", "what": "Usage count", "why": "Counts how many people use SafeBrowser each day.", "sent": "No sites, no names, no addresses"}]</script></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv">Every connection, explained</h2>
+    <p class="sub rv d1">These are the only websites SafeBrowser itself talks to. You can review or reset the permissions any time: in the Shortcuts app, open SafeBrowser's details and go to Privacy.</p>
+    <ul class="conns"><li class="rv"><div class="cdom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span><b>GitHub: Update check</b><small>raw.githubusercontent.com</small></span></div><p>Downloads the newest version number, so SafeBrowser can tell you when an update is out.</p><p class="csent"><span>Sent:</span> Nothing about you</p></li><li class="rv"><div class="cdom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span><b>Supabase: Trending URLs</b><small>urkpvydmhhhpvrkochek.supabase.co</small></span></div><p>Counts which sites are popular, so Trending can rank them.</p><p class="csent"><span>Sent:</span> Only the domain of a site you open, for example wikipedia.org</p></li><li class="rv"><div class="cdom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span><b>PostHog: Usage count</b><small>posthog.com</small></span></div><p>Counts how many people use SafeBrowser each day.</p><p class="csent"><span>Sent:</span> No sites, no names, no addresses</p></li></ul>
+  </div>
+</section>
+
 <section class="band tint">
   <div class="wrap">
     <h2 class="rv">What stays on your iPad</h2>
@@ -66,6 +86,7 @@
     <ul class="ticks rv d1">
       <li><span><b>Trending URLs:</b> only the domain of a site you open is counted, for example wikipedia.org, never the full address. That is how the most popular sites are ranked.</span></li>
       <li><span><b>Update check:</b> when it starts, SafeBrowser reads the newest version number from GitHub.</span></li>
+      <li><span><b>Usage count:</b> PostHog counts how many people use SafeBrowser each day. No sites, no names.</span></li>
       <li><span><b>Nothing else:</b> no ads, no account, no tracking across other apps.</span></li>
     </ul>
   </div>
@@ -103,6 +124,6 @@
     <p class="legal">© 2026 SafeBrowser. Not affiliated with, endorsed by or connected to Apple Inc. Apple, iPhone, iPad, iOS, iPadOS, iCloud and Shortcuts are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<script src="site.js?v=30e4b04d"></script>
+<script src="site.js?v=b5eba2d9"></script>
 </body>
 </html>
