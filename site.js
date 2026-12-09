@@ -307,18 +307,14 @@ document.querySelectorAll('[data-demo]').forEach(el => {
   }
 
   if (kind === 'hist') {
-    const pill = el.querySelector('.hpill'), hu = el.querySelector('.hu'), list = el.querySelector('.hlist'), cap = el.querySelector('.fo-caption');
+    const cmp = el.querySelector('.hcmp'), steps = [...el.querySelectorAll('.hsteps li')], cap = el.querySelector('.fo-caption');
+    const step = (n, si, text) => { cmp.dataset.s = n; steps.forEach((li, k) => li.classList.toggle('on', k === si)); cap.textContent = text; };
     loop(el, async () => {
-      for (const u of ['wikipedia.org', 'youtube.com', 'khanacademy.org']) {
-        pill.className = 'hpill'; list.classList.remove('flash'); hu.textContent = u;
-        await wait(80); pill.classList.add('in'); cap.textContent = u + ' is open in the square.';
-        await wait(1900);
-        cap.textContent = 'One tap outside closes it…';
-        pill.classList.add('drop'); await wait(650);
-        pill.classList.add('gone'); list.classList.add('flash');
-        cap.textContent = '…and your history is still empty.';
-        await wait(2000);
-      }
+      step(0, 0, 'Both open wikipedia.org…'); await wait(700);
+      step(1, 0, 'Left in a normal tab, right in SafeBrowser\'s square.'); await wait(2600);
+      step(2, 1, 'Both are closed again.'); await wait(1500);
+      step(3, 2, 'Now let\'s look at the history…'); await wait(1200);
+      step(4, 2, 'The normal browser saved the visit. SafeBrowser left no trace.'); await wait(4200);
     });
   }
 
@@ -338,6 +334,6 @@ document.querySelectorAll('[data-demo]').forEach(el => {
 if (still) {
   document.querySelectorAll('[data-demo=trend] .fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
   document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
-  document.querySelectorAll('.hpill').forEach(p => p.classList.add('in'));
+  document.querySelectorAll('.hcmp').forEach(c => { c.dataset.s = 4; });
 }
 }
