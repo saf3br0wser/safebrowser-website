@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeBrowser Features</title>
+<meta name="claude:search" content="Features page of SafeBrowser with one animated demo per tool: saved-site list with checks, typed search, trending bars, app switching, profile picker and plugins.">
+<meta name="description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, Trending URLs, FastOpener, Profiles and Plugins.">
+<meta property="og:title" content="SafeBrowser Features">
+<meta property="og:description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, Trending URLs, FastOpener, Profiles and Plugins.">
+<meta name="theme-color" content="#0E1118">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav band">
+  <a class="brand" href="index.html" aria-label="SafeBrowser home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="features.html" aria-current=page>Features</a><a href="start.html">Get started</a><a href="six.html">6.0</a><a href="plugins.html">Plugins</a></nav>
+  <a class="btn small" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac">Get it free</a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<main>
+
+<section class="band page-hero">
+  <div class="wrap">
+    <span class="kicker rv">Features</span>
+    <h1 class="rv d1">Six tools.<br>One menu.</h1>
+    <p class="sub rv d2">Every tool below is playing a live demo of what it does on the iPad. Scroll through them, then try the real thing.</p>
+    <div class="ctas rv d3"><a class="btn" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser free</a><a class="btn ghost" href="start.html">How to install</a></div>
+  </div>
+</section>
+
+<section class="band" id="squareopener">
+  <div class="wrap feat">
+    <div class="rv">
+      <span class="kicker">Your saved sites</span>
+      <h2>SquareOpener</h2>
+      <p class="sub">Your favourite sites in one numbered list. Open any of them with one tap from the home menu.</p>
+      <ul class="ticks"><li>Add, edit and delete sites in a simple list</li><li>Every site is checked before you save, so typos are caught</li><li>Unreachable sites are marked red with a clear message</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo" data-demo="urls" aria-label="Demo: SquareOpener checks every saved site"><div class="demo-head"><picture><source srcset="assets/icons/pages-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/pages.png" alt="" loading="lazy"></picture><span>Your URLs</span></div>
+<ul class="urls"><li><span class="num">1</span><span class="u">youtube.com</span><span class="st"></span></li><li><span class="num">2</span><span class="u">wikipedia.org</span><span class="st"></span></li><li><span class="num">3</span><span class="u">khanacademy.org</span><span class="st"></span></li><li data-bad=1><span class="num">4</span><span class="u">notarealsite.xyz</span><span class="st"></span></li></ul>
+<p class="err">notarealsite.xyz can't be reached. Check the address before you save.</p></div></div>
+  </div>
+</section>
+
+<section class="band tint" id="express">
+  <div class="wrap feat flip">
+    <div class="rv">
+      <span class="kicker">Quick look</span>
+      <h2>Express URLs</h2>
+      <p class="sub">Need something just once? Type an address or a search and SafeBrowser opens it straight away.</p>
+      <ul class="ticks"><li>Direct addresses and Google searches</li><li>Nothing is added to your saved sites</li><li>Pages open in SafeBrowser's own viewer</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo" data-demo="type" data-phrases='["weather tomorrow","wikipedia.org","pancake recipe","solar system for kids"]' aria-label="Demo: typing a search in Express URLs"><div class="demo-head"><picture><source srcset="assets/icons/expresspage-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/expresspage.png" alt="" loading="lazy"></picture><span>Express URLs</span></div>
+<div class="field"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><span><span class="typed"></span><span class="caret"></span></span></div>
+<div class="results"><div><i></i><span>&nbsp;<small>Open in SafeBrowser</small></span></div><div><i></i><span>&nbsp;<small>Open in SafeBrowser</small></span></div><div><i></i><span>&nbsp;<small>Open in SafeBrowser</small></span></div></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="trending">
+  <div class="wrap feat">
+    <div class="rv">
+      <span class="kicker">Discover</span>
+      <h2>Trending URLs</h2>
+      <p class="sub">See which sites SafeBrowser users open most, and add the ones you like to your list.</p>
+      <ul class="ticks"><li>Ranked by how many people use each site</li><li>Tested on your own iPad, so you only see sites that load</li><li>Only site names are counted, never full addresses</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo" data-demo="trend" aria-label="Demo: Trending URLs ranked by popularity"><div class="demo-head"><picture><source srcset="assets/icons/trending-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/trending.png" alt="" loading="lazy"></picture><span>Trending URLs</span></div>
+<div class="trend"><div><span>wikipedia.org</span><span class="track"><span class="fill" data-w="92"></span></span><em>1st</em></div><div><span>youtube.com</span><span class="track"><span class="fill" data-w="78"></span></span><em>2nd</em></div><div><span>khanacademy.org</span><span class="track"><span class="fill" data-w="61"></span></span><em>3rd</em></div><div><span>duolingo.com</span><span class="track"><span class="fill" data-w="47"></span></span><em>4th</em></div><div><span>canva.com</span><span class="track"><span class="fill" data-w="33"></span></span><em>5th</em></div></div>
+<p class="sub" style="font-size:14px;margin-top:18px">Example ranking. The real list updates every day.</p></div></div>
+  </div>
+</section>
+
+<section class="band tint" id="fastopener">
+  <div class="wrap feat flip">
+    <div class="rv">
+      <span class="kicker">Jump back</span>
+      <h2>FastOpener</h2>
+      <p class="sub">SafeBrowser remembers the app you came from, so getting back to your work is one tap.</p>
+      <ul class="ticks"><li>Detects the app you were using</li><li>One tap returns you to it</li><li>Works with any app the Shortcuts app can open</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo" data-demo="fast" aria-label="Demo: FastOpener returns to the previous app"><div class="demo-head"><picture><source srcset="assets/icons/fastopener-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/fastopener.png" alt="" loading="lazy"></picture><span>FastOpener</span></div>
+<div class="apps"><div class="app notes">Notes</div><span class="arrow"></span><div class="app sb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></div></div>
+<p class="fo-caption">You are writing in Notes and open SafeBrowser.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="profiles">
+  <div class="wrap feat">
+    <div class="rv">
+      <span class="kicker">Shared iPads</span>
+      <h2>Profiles</h2>
+      <p class="sub">Brothers, sisters, parents, guests: everyone gets their own SafeBrowser on the same iPad.</p>
+      <ul class="ticks"><li>Separate sites, statistics and settings per profile</li><li>Store a profile on the iPad or in iCloud Drive</li><li>Optional password so others stay out of your profile</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo" data-demo="prof" aria-label="Demo: choosing a profile"><div class="demo-head"><picture><source srcset="assets/icons/user-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/user.png" alt="" loading="lazy"></picture><span>Choose a profile</span></div>
+<div class="profiles"><div class="prof"><div class="av">A</div><b>Alex</b><small>On this iPad</small></div><div class="prof" data-lock="1"><div class="av">S</div><b>Sam</b><small>iCloud · locked</small></div><div class="prof"><div class="av">G</div><b>Guest</b><small>On this iPad</small></div></div>
+<div class="lockrow"><picture><source srcset="assets/icons/password-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/password.png" alt="" loading="lazy"></picture><span class="who">Alex has no password</span><span class="dots"><i></i><i></i><i></i><i></i></span></div></div></div>
+  </div>
+</section>
+
+<section class="band tint" id="plugins">
+  <div class="wrap feat flip">
+    <div class="rv">
+      <span class="kicker">Make it yours</span>
+      <h2>Plugins</h2>
+      <p class="sub">Plugins add features as separate Shortcuts, so SafeBrowser itself stays fast and small.</p>
+      <ul class="ticks"><li>Installed plugins appear in the Plugins menu</li><li>Remove one by deleting its Shortcut</li><li>Anyone can build one and send it in</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo" data-demo="plug" aria-label="Demo: plugins appearing in SafeBrowser"><div class="demo-head"><picture><source srcset="assets/icons/plugins-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/plugins.png" alt="" loading="lazy"></picture><span>Plugins</span></div>
+<div class="plugs"><div class="plug"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Notes</div><div class="plug"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Timer</div><div class="plug"><svg viewBox="0 0 24 24"><path d="M5 19l4-12 4 9 2-5 4 8"/></svg>Stats</div><div class="plug"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>Widgets</div><div class="plug"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>Favourites</div><div class="plug add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yours</div></div>
+<p class="sub" style="font-size:14px;margin-top:16px">Example plugins, to show how they appear.</p></div></div>
+  </div>
+</section>
+
+<section class="band closing">
+  <div class="wrap closing-in">
+    <div class="rv"><h2>Try it. It takes a minute.</h2><p>Free, no account, iOS and iPadOS 15 or later.</p></div>
+    <a class="btn rv d1" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser 5.3.1</a>
+  </div>
+</section>
+</main>
+<footer class="band foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a><p>A browser built from Apple Shortcuts.<br>Created by SlushHryha.</p></div>
+    <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="start.html">Get started</a></li><li><a href="six.html">6.0</a></li><li><a href="plugins.html">Plugins</a></li></ul>
+    <ul>
+      <li><a href="mailto:saf3br0wser@gmail.com">saf3br0wser@gmail.com</a></li>
+      <li><a href="https://www.youtube.com/@saf3br0wser">YouTube tutorials</a></li>
+      <li><a href="https://github.com/saf3br0wser/SafeBrowser">GitHub</a></li>
+    </ul>
+    <p class="legal">© 2026 SafeBrowser. Not affiliated with, endorsed by or connected to Apple Inc. Apple, iPhone, iPad, iOS, iPadOS, iCloud and Shortcuts are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
