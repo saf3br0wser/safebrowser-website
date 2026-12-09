@@ -538,3 +538,23 @@ html{scroll-behavior:auto}
 .hcmp[data-s="4"] .hres{opacity:1;transform:none}
 .hcmp[data-s="4"] .hcol.b .hscr{box-shadow:0 0 0 2px var(--green),0 0 0 7px rgba(48,201,99,.18)}
 @media (max-width:600px){.hcmp{gap:10px}.hbar{font-size:9px}.hrow,.hnone{font-size:11.5px}.hrow small{display:none}}
+
+/* ---------- features: trending availability check ---------- */
+.tstat{margin:0 0 12px;font-size:14px;font-weight:500;color:var(--muted);min-height:1.5em;transition:color 250ms}
+.tstat.busy{color:var(--ink)}
+.tstat.done{color:var(--green-ink);font-weight:600}
+.trend{gap:0}
+.trend>div{padding:7px 8px;border-radius:10px;max-height:52px;overflow:hidden;transition:max-height 500ms var(--ease),padding 500ms var(--ease),opacity 350ms,transform 500ms var(--ease),background 250ms}
+.trend .tu{transition:color 250ms;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend .tn{display:none;color:var(--danger);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend>div.x{background:rgba(255,107,99,.13)}
+.trend>div.x .tu{color:var(--danger);text-decoration:line-through;text-decoration-thickness:2px}
+.trend>div.x .track{display:none}
+.trend>div.x .tn{display:block;animation:tin 300ms var(--ease)}
+.trend>div.x em{color:var(--danger);font-weight:700}
+.trend>div.ok em{color:var(--green-ink);font-weight:700}
+.trend>div.chk:not(.ok):not(.x) em{display:block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:tspin .7s linear infinite}
+.trend>div.gone{max-height:0;padding-top:0;padding-bottom:0;opacity:0;transform:translateX(-40px)}
+.trend em.pop{animation:tpop 400ms var(--spring)}
+.trend em{min-width:2.2em;text-align:right}
+.trend>div.chk:not(.ok):not(.x) em{min-width:0;justify-self:end}

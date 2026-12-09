@@ -82,7 +82,7 @@ if (hero) {
     urls: 'SquareOpener: your saved sites open in a small square, not saved to your browser history. Tap outside to close it.',
     express: 'Express URLs: type an address or a search and go. Nothing is saved.',
     trend: 'Trending URLs: the most opened sites. Every site is checked on your iPad first, and the ones that don\'t work are removed.',
-    fast: 'FastOpener: SafeBrowser remembers your app and shows a small banner. Use your iPad freely, then tap the banner to go back.',
+    fast: 'FastOpener: run SafeBrowser while you are in an app and tap FastOpener. The app is saved, and a banner takes you back any time.',
     prof: 'Profiles: everyone on the iPad gets their own SafeBrowser, with an optional password.'
   };
   const ORDER = ['urls', 'express', 'trend', 'fast', 'prof'];
@@ -195,15 +195,20 @@ if (hero) {
         origin(app, icons[0].querySelector('i')); origin(av2, music.querySelector('i'));
         app.classList.add('open'); say('You are writing in Notes');
         for (const ch of 'Shopping list\n- apples\n- bread\n- ') { notes.textContent += ch; await w(60); }
-        await w(500);
-        hint.classList.remove('on'); app.classList.remove('open');
-        await w(700);
-        await openSB();
+        await w(400);
+        say('Still in Notes, you run SafeBrowser');
+        await w(1500);
+        dim.classList.add('on'); sheet.classList.add('open'); hint.classList.remove('on');
+        await w(1100);
         const row = $('.mrow:nth-child(4)'); await tap(row); row.classList.add('hit'); await w(300);
         sheet.classList.remove('open'); dim.classList.remove('on'); leave();
         await w(350);
-        fbn.classList.add('on'); say('Notes is remembered. Use your iPad freely');
-        await w(2200);
+        fbn.classList.add('on'); say('Notes is saved. Use your iPad freely');
+        await w(2000);
+        finger.style.left = '50%'; finger.style.top = '97%'; await w(700);
+        finger.style.top = '72%'; await w(300);
+        app.classList.remove('open'); leave();
+        await w(900);
         await tap(music.querySelector('i'));
         av2.classList.add('open'); leave(); say('Listening to music, the banner stays');
         await w(2400);
@@ -275,20 +280,36 @@ document.querySelectorAll('[data-demo]').forEach(el => {
     });
   }
 
-  if (kind === 'trend') loop(el, async () => {
-    const fills = [...el.querySelectorAll('.fill')];
-    fills.forEach(f => { f.style.width = '0%'; });
-    await wait(400);
-    for (const f of fills) { f.style.width = f.dataset.w + '%'; await wait(180); }
-    await wait(3800);
-  });
+  if (kind === 'trend') {
+    const rows = [...el.querySelectorAll('.trend > div')], stat = el.querySelector('.tstat');
+    const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th'];
+    loop(el, async () => {
+      rows.forEach(r => { r.className = ''; const em = r.querySelector('em'); em.textContent = r.dataset.r; em.className = ''; r.querySelector('.fill').style.width = '0%'; });
+      stat.textContent = 'Most opened sites this week'; stat.className = 'tstat';
+      await wait(400);
+      for (const r of rows) { r.querySelector('.fill').style.width = r.querySelector('.fill').dataset.w + '%'; await wait(140); }
+      await wait(900);
+      stat.textContent = 'Checking every site on this iPad…'; stat.classList.add('busy');
+      for (const r of rows) {
+        const em = r.querySelector('em');
+        r.classList.add('chk'); em.textContent = ''; await wait(450);
+        if (r.dataset.x) { r.classList.add('x'); em.textContent = '✕'; await wait(1200); r.classList.add('gone'); await wait(550); }
+        else { r.classList.add('ok'); em.textContent = '✓'; await wait(100); }
+      }
+      await wait(300);
+      let n = 0;
+      for (const r of rows) if (!r.dataset.x) { const em = r.querySelector('em'); em.textContent = ORD[n++]; em.className = 'pop'; }
+      stat.textContent = '2 sites removed. You only see sites that work here.'; stat.className = 'tstat done';
+      await wait(3800);
+    });
+  }
 
   if (kind === 'fast') {
     const [notes, sb] = el.querySelectorAll('.app'), cap = el.querySelector('.fo-caption'), ban = el.querySelector('.fbm');
     loop(el, async () => {
-      ban.classList.remove('on'); notes.classList.add('on'); sb.classList.remove('on'); cap.textContent = 'You are writing in Notes and open SafeBrowser.'; await wait(2000);
-      notes.classList.remove('on'); sb.classList.add('on'); cap.textContent = 'You tap FastOpener: SafeBrowser remembers Notes.'; await wait(1600);
-      sb.classList.remove('on'); ban.classList.add('on'); cap.textContent = 'A small banner appears. Use your iPad freely.'; await wait(2400);
+      ban.classList.remove('on'); notes.classList.add('on'); sb.classList.remove('on'); cap.textContent = 'You are writing in Notes.'; await wait(1800);
+      sb.classList.add('on'); cap.textContent = 'Still in Notes, you run SafeBrowser and tap FastOpener.'; await wait(2400);
+      sb.classList.remove('on'); notes.classList.remove('on'); ban.classList.add('on'); cap.textContent = 'SafeBrowser saves Notes and shows a small banner. Use your iPad freely.'; await wait(2600);
       ban.classList.add('hit'); await wait(250); ban.classList.remove('on', 'hit'); notes.classList.add('on'); cap.textContent = 'Tap the banner any time and you are back in Notes.'; await wait(2400);
     });
   }
@@ -333,6 +354,7 @@ document.querySelectorAll('[data-demo]').forEach(el => {
 
 if (still) {
   document.querySelectorAll('[data-demo=trend] .fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  document.querySelectorAll('[data-demo=trend] [data-x]').forEach(r => r.classList.add('x'));
   document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
   document.querySelectorAll('.hcmp').forEach(c => { c.dataset.s = 4; });
 }
