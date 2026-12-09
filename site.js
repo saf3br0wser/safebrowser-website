@@ -3,6 +3,7 @@ const doc = document.documentElement;
 doc.classList.add('js');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const hasIO = 'IntersectionObserver' in window;
 
 /* mobile menu */
 const nav = document.querySelector('.nav');
@@ -13,27 +14,25 @@ if (nav && menuBtn) menuBtn.addEventListener('click', () => {
 });
 
 /* reveal on scroll */
-const revealIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+const revealIO = hasIO ? new IntersectionObserver(es => {
   es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
 }, { rootMargin: '0px 0px -8% 0px' }) : null;
 document.querySelectorAll('.rv').forEach(el => revealIO ? revealIO.observe(el) : el.classList.add('in'));
 
-/* visibility tracking for demos: loops only run while on screen */
+/* demos only run while on screen */
 const seen = new WeakMap();
-const visIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
-  es.forEach(e => seen.set(e.target, e.isIntersecting));
-}, { threshold: .25 }) : null;
+const visIO = hasIO ? new IntersectionObserver(es => es.forEach(e => seen.set(e.target, e.isIntersecting)), { threshold: .2 }) : null;
 const onScreen = async el => { while (visIO && !seen.get(el)) await wait(300); };
 function loop(el, fn) {
   if (visIO) visIO.observe(el);
   if (still) return;
-  (async () => { await wait(200); for (;;) { await onScreen(el); await fn(); } })();
+  (async () => { await wait(300); for (;;) { await onScreen(el); await fn(); } })();
 }
 
 /* counters */
 document.querySelectorAll('[data-count]').forEach(el => {
   const end = +el.dataset.count, suf = el.dataset.suffix || '';
-  if (still || !revealIO) { el.textContent = end + suf; return; }
+  if (still || !hasIO) { el.textContent = end + suf; return; }
   el.textContent = '0' + suf;
   const io = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return;
@@ -45,56 +44,96 @@ document.querySelectorAll('[data-count]').forEach(el => {
   io.observe(el);
 });
 
-/* floating sparks behind hero */
+/* floating sparks behind the hero */
 document.querySelectorAll('.sparks').forEach(box => {
-  if (still) return;
+  if (still || !box.animate) return;
   let s = 7;
   const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
   for (let i = 0; i < 16; i++) {
     const d = document.createElement('i');
     d.style.left = (rnd() * 100) + '%';
     d.style.top = (20 + rnd() * 80) + '%';
-    const size = 3 + rnd() * 5;
-    d.style.width = d.style.height = size + 'px';
+    d.style.width = d.style.height = (3 + rnd() * 5) + 'px';
     box.appendChild(d);
     d.animate([{ transform: 'translateY(0)', opacity: 0 }, { opacity: .55, offset: .4 }, { transform: 'translateY(-160px)', opacity: 0 }],
       { duration: 5000 + rnd() * 5000, delay: rnd() * 4000, iterations: Infinity, easing: 'ease-in-out' });
   }
 });
 
-/* iPad demos: views + a finger that taps */
-function show(pad, name) {
-  pad.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.v !== name; });
-  pad.querySelectorAll('.hit').forEach(h => h.classList.remove('hit'));
+/* a finger that moves to a point, presses and leaves a ripple */
+function makeTapper(box) {
+  const finger = box.querySelector('.finger');
+  const park = () => {
+    finger.style.transition = 'none';
+    finger.style.left = '62%'; finger.style.top = '112%';
+    void finger.offsetWidth;
+    finger.style.transition = '';
+  };
+  const at = el => {
+    const a = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return [r.left - a.left + r.width / 2, r.top - a.top + r.height / 2];
+  };
+  async function tapXY(x, y) {
+    finger.style.left = x + 'px'; finger.style.top = y + 'px';
+    await wait(720);
+    if (finger.animate) finger.animate([{ transform: 'scale(1)' }, { transform: 'scale(.72)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+    const ring = document.createElement('span');
+    ring.className = 'ring';
+    ring.style.left = x + 'px'; ring.style.top = y + 'px';
+    box.appendChild(ring);
+    if (ring.animate) ring.animate([{ transform: 'scale(.5)', opacity: .95 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => ring.remove();
+    else setTimeout(() => ring.remove(), 650);
+    await wait(240);
+  }
+  return { park, tapXY, tap: el => tapXY(...at(el)), leave: () => { finger.style.top = '112%'; } };
 }
-async function tap(pad, el) {
-  const f = pad.querySelector('.finger'), s = pad.querySelector('.scr').getBoundingClientRect(), r = el.getBoundingClientRect();
-  f.classList.add('on');
-  f.style.transform = `translate(${r.left - s.left + Math.min(70, r.width / 2)}px,${r.top - s.top + r.height / 2}px)`;
-  await wait(700);
-  f.classList.remove('press'); void f.offsetWidth; f.classList.add('press');
-  el.classList.add('hit');
-  await wait(450);
-}
-const hide = pad => pad.querySelector('.finger').classList.remove('on');
 
+/* hero: iPad home screen → SafeBrowser menu → Your URLs → site in the square → tap outside closes it */
 const hero = document.getElementById('heroPad');
-if (hero) loop(hero, async () => {
-  show(hero, 'home'); await wait(1300);
-  await tap(hero, hero.querySelector('[data-t=urls]'));
-  const rows = [...hero.querySelectorAll('[data-v=list] .urls li')];
-  rows.forEach(r => r.classList.remove('ok'));
-  show(hero, 'list'); hide(hero);
-  for (const r of rows) { await wait(420); r.classList.add('ok'); }
-  await wait(600);
-  await tap(hero, rows[1]);
-  const web = hero.querySelector('[data-v=web]');
-  web.classList.remove('play'); void web.offsetWidth;
-  show(hero, 'web'); web.classList.add('play'); hide(hero);
-  await wait(2600);
-  await tap(hero, hero.querySelector('[data-t=done]'));
-  hide(hero);
-});
+if (hero) {
+  const pad = hero.querySelector('.pad');
+  const t = makeTapper(pad);
+  const $ = q => pad.querySelector(q);
+  const dim = $('.dim'), sheet = $('.msheet'), sqv = $('.sqv'), hint = $('.hint');
+  const menu = $('[data-p=menu]'), sites = $('[data-p=sites]');
+  const reset = () => {
+    dim.classList.remove('on'); sheet.classList.remove('open'); sqv.classList.remove('open', 'play'); hint.classList.remove('on');
+    menu.className = 'pane'; sites.className = 'pane off';
+    pad.querySelectorAll('.hit').forEach(h => h.classList.remove('hit'));
+  };
+  t.park();
+  loop(hero, async () => {
+    reset();
+    await wait(900);
+    const icon = $('[data-t=sb]');
+    await t.tap(icon.querySelector('i'));
+    icon.classList.add('down'); await wait(160); icon.classList.remove('down');
+    dim.classList.add('on'); sheet.classList.add('open');
+    await wait(1100);
+    const row = $('[data-t=urls]');
+    await t.tap(row); row.classList.add('hit');
+    await wait(250);
+    menu.className = 'pane left'; sites.className = 'pane';
+    await wait(1000);
+    const site = $('[data-t=site]');
+    await t.tap(site); site.classList.add('hit');
+    await wait(250);
+    sheet.classList.remove('open');
+    await wait(200);
+    sqv.classList.add('open', 'play');
+    t.leave();
+    await wait(1300);
+    hint.classList.add('on');
+    await wait(1700);
+    const w = pad.clientWidth, h = pad.clientHeight;
+    await t.tapXY(w * .12, h * .62);
+    sqv.classList.remove('open'); dim.classList.remove('on'); hint.classList.remove('on');
+    await wait(500);
+    t.leave();
+    await wait(1600);
+  });
+  if (still) { dim.classList.add('on'); sqv.classList.add('open'); }
+}
 
 /* feature demos */
 document.querySelectorAll('[data-demo]').forEach(el => {
@@ -125,10 +164,11 @@ document.querySelectorAll('[data-demo]').forEach(el => {
   }
 
   if (kind === 'trend') loop(el, async () => {
-    el.querySelectorAll('.fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
-    await wait(3600);
-    el.querySelectorAll('.fill').forEach(f => { f.style.width = '0'; });
-    await wait(1300);
+    const fills = [...el.querySelectorAll('.fill')];
+    fills.forEach(f => { f.style.width = '0%'; });
+    await wait(400);
+    for (const f of fills) { f.style.width = f.dataset.w + '%'; await wait(180); }
+    await wait(3800);
   });
 
   if (kind === 'fast') {
@@ -153,16 +193,21 @@ document.querySelectorAll('[data-demo]').forEach(el => {
     });
   }
 
-  if (kind === 'plug') loop(el, async () => {
-    const ps = [...el.querySelectorAll('.plug')];
-    ps.forEach(p => p.classList.remove('in'));
-    await wait(500);
-    for (const p of ps) { p.classList.add('in'); await wait(220); }
-    await wait(3200);
-  });
+  if (kind === 'square') {
+    const box = el.querySelector('.sqd'), dot = el.querySelector('.sqd-tap'), cap = el.querySelector('.fo-caption');
+    loop(el, async () => {
+      box.classList.remove('closed'); cap.textContent = 'A site opens in the square.';
+      await wait(1800);
+      cap.textContent = 'Tap anywhere outside the square…';
+      if (dot.animate) await dot.animate([{ opacity: 0, transform: 'scale(1.4)' }, { opacity: 1, transform: 'scale(1)', offset: .5 }, { opacity: 0, transform: 'scale(2)' }], { duration: 700, easing: 'ease-out' }).finished;
+      box.classList.add('closed'); cap.textContent = '…and it is gone.';
+      await wait(1800);
+    });
+  }
 });
 
-if (still) document.querySelectorAll('[data-demo=trend] .fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
-if (still) document.querySelectorAll('[data-demo=urls] .urls li, #heroPad .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
-if (still) document.querySelectorAll('.plug').forEach(p => p.classList.add('in'));
+if (still) {
+  document.querySelectorAll('[data-demo=trend] .fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
+}
 }

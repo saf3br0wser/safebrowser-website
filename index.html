@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SafeBrowser</title>
-<meta name="claude:search" content="Home page of SafeBrowser, a free browser built in Apple Shortcuts. A night-and-green hero with an animated iPad demo, then counters, feature tiles, answers for sceptical visitors and a 6.0 teaser.">
+<meta name="claude:search" content="Home page of SafeBrowser (slogan: It's more than a browser. It's SafeBrowser.). A night-and-green hero with an animated iPad home screen demo, then counters, feature tiles, answers for sceptical visitors and a 6.0 teaser.">
 <meta name="description" content="SafeBrowser is a free browser built in Apple Shortcuts for iPhone and iPad (iOS 15+): saved sites, profiles, quick search and trending sites.">
 <meta property="og:title" content="SafeBrowser">
 <meta property="og:description" content="SafeBrowser is a free browser built in Apple Shortcuts for iPhone and iPad (iOS 15+): saved sites, profiles, quick search and trending sites.">
@@ -18,7 +18,7 @@
 <body>
 <header class="nav band">
   <a class="brand" href="index.html" aria-label="SafeBrowser home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a>
-  <nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="features.html">Features</a><a href="start.html">Get started</a><a href="six.html">6.0</a><a href="plugins.html">Plugins</a></nav>
+  <nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="features.html">Features</a><a href="start.html">Get started</a><a href="versions.html">Versions</a></nav>
   <a class="btn small" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac">Get it free</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
@@ -27,8 +27,8 @@
 <section class="hero band">
   <div class="sparks" aria-hidden="true"></div>
   <div class="wrap">
-    <h1 class="rv">Your iPad browser,<br>built from Shortcuts.</h1>
-    <p class="lead rv d1">Saved sites one tap away, a profile for everyone who uses the iPad, and pages that stay out of Safari's history. All in one free Shortcut, nothing to install from the App Store.</p>
+    <h1 class="rv">It's more than a browser.<br>It's SafeBrowser.</h1>
+    <p class="lead rv d1">Your saved sites one tap away, a profile for everyone who uses the iPad, and pages that open in a small square you close with one tap anywhere outside it. All in one free Shortcut.</p>
     <div class="ctas rv d2" style="justify-content:center">
       <a class="btn" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser free</a>
       <a class="btn ghost" href="features.html">See every feature</a>
@@ -36,28 +36,26 @@
     <ul class="badges rv d3">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>iOS &amp; iPadOS 15+</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>No account</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>No App Store</li>
     </ul>
-    <div class="ipad cut rv d3" id="heroPad" aria-label="Demo: opening a saved site in SafeBrowser">
-      <div class="scr">
-        <div class="status"><span>9:41</span><span class="batt" aria-hidden="true"></span></div>
-        <div class="view back" data-v="home">
-          <div class="sheet">
-            <div class="sheet-head"><span class="sheet-title">SafeBrowser</span><span class="pill">5.3.1</span></div>
-            <ul class="rows"><li data-t=urls><picture><source srcset="assets/icons/pages-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/pages.png" alt="" loading="lazy"></picture><div><b>Your URLs</b><small>12 saved sites</small></div></li><li><picture><source srcset="assets/icons/expresspage-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/expresspage.png" alt="" loading="lazy"></picture><div><b>Express URLs</b><small>Open or search without saving</small></div></li><li><picture><source srcset="assets/icons/trending-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/trending.png" alt="" loading="lazy"></picture><div><b>Trending URLs</b><small>Popular sites, tested on this iPad</small></div></li><li><picture><source srcset="assets/icons/fastopener-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/fastopener.png" alt="" loading="lazy"></picture><div><b>FastOpener</b><small>Back to Notes</small></div></li><li><picture><source srcset="assets/icons/plugins-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/plugins.png" alt="" loading="lazy"></picture><div><b>Plugins</b><small>3 installed</small></div></li><li><picture><source srcset="assets/icons/settings-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/settings.png" alt="" loading="lazy"></picture><div><b>Settings</b><small>Profile, storage, stats</small></div></li></ul>
+    <div class="ipad rv d3" id="heroPad" aria-label="Demo: opening a saved site from the iPad home screen">
+      <div class="pad">
+        <div class="wall"></div>
+        <div class="sbar"><span>9:41</span><span class="batt" aria-hidden="true"></span></div>
+        <div class="grid"><div class="appi"><i style="background:#F5C400"><svg viewBox="0 0 24 24"><path d="M7 5h10v14H7z"/><path d="M9.5 9h5M9.5 12h5M9.5 15h3"/></svg></i><span>Notes</span></div><div class="appi"><i style="background:#E5484D"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="2"/><path d="M5 10h14M9 4v4M15 4v4"/></svg></i><span>Calendar</span></div><div class="appi"><i style="background:#D946EF"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg></i><span>Photos</span></div><div class="appi" data-t="sb"><i style="background:#30C963"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke-width="2.6"/><path d="M15.5 15.5l5 5" stroke-width="2.6"/></svg></i><span>SafeBrowser</span></div><div class="appi"><i style="background:#2F80ED"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></i><span>Files</span></div><div class="appi"><i style="background:#596273"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M9 7l1.5-2h3L15 7"/></svg></i><span>Camera</span></div><div class="appi"><i style="background:#22A06B"><svg viewBox="0 0 24 24"><path d="M9 5l6 2 5-2v14l-5 2-6-2-5 2V7z"/><path d="M9 5v14M15 7v14"/></svg></i><span>Maps</span></div><div class="appi"><i style="background:#FF375F"><svg viewBox="0 0 24 24"><path d="M9 17V6l10-2v11"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="15" r="2"/></svg></i><span>Music</span></div><div class="appi"><i style="background:#1C1C1E"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 8v4l3 2"/></svg></i><span>Clock</span></div><div class="appi"><i style="background:#FF8A00"><svg viewBox="0 0 24 24"><path d="M5 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5zM19 5h-6"/><path d="M19 5v12h-6"/></svg></i><span>Books</span></div><div class="appi"><i style="background:#2D9CDB"><svg viewBox="0 0 24 24"><path d="M7 17h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 17z"/></svg></i><span>Weather</span></div><div class="appi"><i style="background:#3A3A3C"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 8h6M9 12h1M14 12h1M9 16h1M14 16h1"/></svg></i><span>Calculator</span></div><div class="appi"><i style="background:#F37A1F"><svg viewBox="0 0 24 24"><path d="M5 19l4-1 9-9-3-3-9 9z"/></svg></i><span>Pages</span></div><div class="appi"><i style="background:#0A84FF"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></i><span>Videos</span></div><div class="appi"><i style="background:#34C759"><svg viewBox="0 0 24 24"><path d="M5 6h14v10H10l-4 3v-3H5z"/></svg></i><span>Messages</span></div><div class="appi"><i style="background:#8E8E93"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></i><span>Settings</span></div><div class="appi"><i style="background:#FFB800"><svg viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg></i><span>Favourites</span></div><div class="appi"><i style="background:#1E88E5"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></i><span>Keynote</span></div></div>
+        <div class="dock"><div class="appi"><i style="background:#1E88E5"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></i><span>Mail</span></div><div class="appi"><i style="background:#2F80ED"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></i><span>Files</span></div><div class="appi"><i style="background:#F5C400"><svg viewBox="0 0 24 24"><path d="M7 5h10v14H7z"/><path d="M9.5 9h5M9.5 12h5M9.5 15h3"/></svg></i><span>Notes</span></div><div class="appi"><i style="background:#FF375F"><svg viewBox="0 0 24 24"><path d="M9 17V6l10-2v11"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="15" r="2"/></svg></i><span>Music</span></div></div>
+        <div class="dim"></div>
+        <div class="msheet">
+          <h4>SafeBrowser<small>5.3.2</small></h4>
+          <div class="panes">
+            <div class="pane" data-p="menu"><div class="mrow" data-t=urls><img src="assets/icons/pages.png" alt=""><div><b>Your URLs</b><small>12 saved sites</small></div></div><div class="mrow"><img src="assets/icons/expresspage.png" alt=""><div><b>Express URLs</b><small>Open or search</small></div></div><div class="mrow"><img src="assets/icons/trending.png" alt=""><div><b>Trending URLs</b><small>Popular sites</small></div></div><div class="mrow"><img src="assets/icons/fastopener.png" alt=""><div><b>FastOpener</b><small>Back to Notes</small></div></div><div class="mrow"><img src="assets/icons/settings.png" alt=""><div><b>Settings</b><small>Profile and storage</small></div></div></div>
+            <div class="pane off" data-p="sites"><div class="srow"><em>1</em>youtube.com</div><div class="srow" data-t=site><em>2</em>wikipedia.org</div><div class="srow"><em>3</em>khanacademy.org</div><div class="srow"><em>4</em>duolingo.com</div></div>
           </div>
         </div>
-        <div class="view" data-v="list" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><span class="sheet-title">Your URLs</span><span class="pill">Checking sites</span></div>
-            <ul class="urls"><li><span class="num">1</span><span class="u">youtube.com</span><span class="st"></span></li><li><span class="num">2</span><span class="u">wikipedia.org</span><span class="st"></span></li><li><span class="num">3</span><span class="u">khanacademy.org</span><span class="st"></span></li><li><span class="num">4</span><span class="u">duolingo.com</span><span class="st"></span></li></ul>
-          </div>
+        <div class="sqv">
+          <div class="bar"><span class="addr">wikipedia.org</span><span class="done">Done</span></div>
+          <div class="load"></div>
+          <div class="art"><div class="h"></div><div class="img"></div><div class="l"></div><div class="l" style="width:92%"></div><div class="l" style="width:80%"></div><div class="l" style="width:86%"></div><div class="l" style="width:70%"></div></div>
         </div>
-        <div class="view" data-v="web" hidden>
-          <div class="web">
-            <div class="bar"><span class="addr">wikipedia.org</span><span class="done" data-t="done">Done</span></div>
-            <div class="load"></div>
-            <div class="art"><div class="h"></div><div class="img"></div><div class="l"></div><div class="l" style="width:92%"></div><div class="l" style="width:80%"></div><div class="l" style="width:86%"></div></div>
-          </div>
-        </div>
+        <div class="hint">Tap outside the square to close it</div>
         <div class="finger" aria-hidden="true"></div>
       </div>
     </div>
@@ -69,7 +67,7 @@
     <h2 class="rv">Small Shortcut. Big difference.</h2>
     <div class="reasons">
       <div class="rv"><div class="big" data-count="15" data-suffix="+">15+</div><h3>Runs on iOS and iPadOS 15 and later</h3><p>Older iPads included. There is a separate build for iOS 15 so nothing breaks.</p></div>
-      <div class="rv d1"><div class="big" data-count="6">6</div><h3>Tools in one menu</h3><p>Saved sites, quick search, trending sites, FastOpener, plugins and settings.</p></div>
+      <div class="rv d1"><div class="big" data-count="5">5</div><h3>Tools in one menu</h3><p>Your URLs, Express URLs, Trending URLs, FastOpener and Settings.</p></div>
       <div class="rv d2"><div class="big" data-count="0">0</div><h3>Accounts, ads or fees</h3><p>You pick a name on first start. That is all SafeBrowser ever asks for.</p></div>
     </div>
   </div>
@@ -85,7 +83,7 @@
       <a class="tile rv d2" href="features.html#trending"><picture><source srcset="assets/icons/trending-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/trending.png" alt="" class="ic" loading="lazy"></picture><h3>Trending URLs</h3><p>What other SafeBrowser users open most, tested on your iPad first.</p><span class="more">See it work →</span></a>
       <a class="tile rv" href="features.html#fastopener"><picture><source srcset="assets/icons/fastopener-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/fastopener.png" alt="" class="ic" loading="lazy"></picture><h3>FastOpener</h3><p>Takes you straight back to the app you came from.</p><span class="more">See it work →</span></a>
       <a class="tile rv d1" href="features.html#profiles"><picture><source srcset="assets/icons/user-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/user.png" alt="" class="ic" loading="lazy"></picture><h3>Profiles</h3><p>One iPad, several people, each with their own sites and an optional password.</p><span class="more">See it work →</span></a>
-      <a class="tile rv d2" href="features.html#plugins"><picture><source srcset="assets/icons/plugins-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/plugins.png" alt="" class="ic" loading="lazy"></picture><h3>Plugins</h3><p>Extra features as separate Shortcuts, opened from SafeBrowser's menu.</p><span class="more">See it work →</span></a>
+      <a class="tile rv d2" href="features.html#square"><picture><source srcset="assets/icons/addurl-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/addurl.png" alt="" class="ic" loading="lazy"></picture><h3>The square view</h3><p>Sites open in a small square. Tap anywhere outside it and it closes at once.</p><span class="more">See it work →</span></a>
     </div>
   </div>
 </section>
@@ -111,7 +109,7 @@
       <span class="kicker">Coming next</span>
       <h2>SafeBrowser 6.0 is in the works.</h2>
       <p class="sub">Profiles with their own storage, a new start screen and a lighter look for every screen.</p>
-      <div class="ctas"><a class="btn" href="six.html">See what's new in 6.0</a></div>
+      <div class="ctas"><a class="btn" href="versions.html">Compare all versions</a></div>
     </div>
     <ul class="news">
       <li class="rv"><picture><source srcset="assets/icons/user-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/user.png" alt="" loading="lazy"></picture><div><b>Profiles with their own storage</b><span>On the iPad or in iCloud Drive, switch any time.</span></div></li>
@@ -124,14 +122,14 @@
 <section class="band closing">
   <div class="wrap closing-in">
     <div class="rv"><h2>Try it. It takes a minute.</h2><p>Free, no account, iOS and iPadOS 15 or later.</p></div>
-    <a class="btn rv d1" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser 5.3.1</a>
+    <a class="btn rv d1" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser 5.3.2</a>
   </div>
 </section>
 </main>
 <footer class="band foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a><p>A browser built from Apple Shortcuts.<br>Created by SlushHryha.</p></div>
-    <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="start.html">Get started</a></li><li><a href="six.html">6.0</a></li><li><a href="plugins.html">Plugins</a></li></ul>
+    <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="start.html">Get started</a></li><li><a href="versions.html">Versions</a></li></ul>
     <ul>
       <li><a href="mailto:saf3br0wser@gmail.com">saf3br0wser@gmail.com</a></li>
       <li><a href="https://www.youtube.com/@saf3br0wser">YouTube tutorials</a></li>

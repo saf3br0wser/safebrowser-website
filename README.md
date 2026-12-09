@@ -8,8 +8,7 @@ https://saf3br0wser.github.io/safebrowser-website/
 | `index.html` | Home: hero with the animated iPad demo, counters, feature tiles, questions, 6.0 teaser |
 | `features.html` | One live demo per tool |
 | `start.html` | Requirements (iOS 15+), install steps, FAQ |
-| `six.html` | SafeBrowser 6.0 preview + roadmap |
-| `plugins.html` | How plugins work + submit |
+| `versions.html` | Version comparison 1.x → 7.0 (current 5.3.2, planned 6.0), 6.0 preview, roadmap |
 | `style.css` | Shared styles (Lexend, SafeBrowser Light colours, light/dark) |
 | `site.js` | Menu, scroll reveal, counters, demo animations (all off with Reduce Motion) |
 | `assets/icons/` | Menu icons (light + `-dark`) |

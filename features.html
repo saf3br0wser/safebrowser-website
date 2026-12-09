@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SafeBrowser Features</title>
-<meta name="claude:search" content="Features page of SafeBrowser with one animated demo per tool: saved-site list with checks, typed search, trending bars, app switching, profile picker and plugins.">
-<meta name="description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, Trending URLs, FastOpener, Profiles and Plugins.">
+<meta name="claude:search" content="Features page of SafeBrowser with one animated demo per tool: saved-site list with checks, typed search, trending bars, app switching, profile picker and the square view that closes with a tap outside.">
+<meta name="description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, Trending URLs, FastOpener, Profiles and the square view.">
 <meta property="og:title" content="SafeBrowser Features">
-<meta property="og:description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, Trending URLs, FastOpener, Profiles and Plugins.">
+<meta property="og:description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, Trending URLs, FastOpener, Profiles and the square view.">
 <meta name="theme-color" content="#0E1118">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 <body>
 <header class="nav band">
   <a class="brand" href="index.html" aria-label="SafeBrowser home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a>
-  <nav aria-label="Main"><a href="index.html">Home</a><a href="features.html" aria-current=page>Features</a><a href="start.html">Get started</a><a href="six.html">6.0</a><a href="plugins.html">Plugins</a></nav>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="features.html" aria-current=page>Features</a><a href="start.html">Get started</a><a href="versions.html">Versions</a></nav>
   <a class="btn small" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac">Get it free</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
@@ -27,7 +27,7 @@
 <section class="band page-hero">
   <div class="wrap">
     <span class="kicker rv">Features</span>
-    <h1 class="rv d1">Six tools.<br>One menu.</h1>
+    <h1 class="rv d1">Everything<br>in one menu.</h1>
     <p class="sub rv d2">Every tool below is playing a live demo of what it does on the iPad. Scroll through them, then try the real thing.</p>
     <div class="ctas rv d3"><a class="btn" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser free</a><a class="btn ghost" href="start.html">How to install</a></div>
   </div>
@@ -103,31 +103,29 @@
   </div>
 </section>
 
-<section class="band tint" id="plugins">
+<section class="band tint" id="square">
   <div class="wrap feat flip">
     <div class="rv">
-      <span class="kicker">Make it yours</span>
-      <h2>Plugins</h2>
-      <p class="sub">Plugins add features as separate Shortcuts, so SafeBrowser itself stays fast and small.</p>
-      <ul class="ticks"><li>Installed plugins appear in the Plugins menu</li><li>Remove one by deleting its Shortcut</li><li>Anyone can build one and send it in</li></ul>
+      <span class="kicker">Quick exit</span>
+      <h2>The square view</h2>
+      <p class="sub">Every site opens in a small square on top of what you were doing. Done with it? Tap anywhere outside the square and it is gone.</p>
+      <ul class="ticks"><li>Opens over your current screen, no app switch</li><li>One tap outside the square closes it</li><li>Nothing stays open in Safari afterwards</li></ul>
     </div>
-    <div class="rv d1"><div class="demo" data-demo="plug" aria-label="Demo: plugins appearing in SafeBrowser"><div class="demo-head"><picture><source srcset="assets/icons/plugins-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/plugins.png" alt="" loading="lazy"></picture><span>Plugins</span></div>
-<div class="plugs"><div class="plug"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Notes</div><div class="plug"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Timer</div><div class="plug"><svg viewBox="0 0 24 24"><path d="M5 19l4-12 4 9 2-5 4 8"/></svg>Stats</div><div class="plug"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>Widgets</div><div class="plug"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>Favourites</div><div class="plug add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yours</div></div>
-<p class="sub" style="font-size:14px;margin-top:16px">Example plugins, to show how they appear.</p></div></div>
+    <div class="rv d1"><div class="demo" data-demo="square" aria-label="Demo: closing the square view by tapping outside"><div class="sqd"><div class="sqd-sq"><div class="bar"><span class="addr">khanacademy.org</span><span class="done">Done</span></div><div class="art"><div class="h"></div><div class="l"></div><div class="l" style="width:85%"></div><div class="img"></div></div></div><span class="sqd-tap"></span></div><p class="fo-caption">Tap outside the square to close it.</p></div></div>
   </div>
 </section>
 
 <section class="band closing">
   <div class="wrap closing-in">
     <div class="rv"><h2>Try it. It takes a minute.</h2><p>Free, no account, iOS and iPadOS 15 or later.</p></div>
-    <a class="btn rv d1" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser 5.3.1</a>
+    <a class="btn rv d1" href="https://www.icloud.com/shortcuts/2c37c6601f4c4b949fb058dd54b51fac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser 5.3.2</a>
   </div>
 </section>
 </main>
 <footer class="band foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a><p>A browser built from Apple Shortcuts.<br>Created by SlushHryha.</p></div>
-    <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="start.html">Get started</a></li><li><a href="six.html">6.0</a></li><li><a href="plugins.html">Plugins</a></li></ul>
+    <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="start.html">Get started</a></li><li><a href="versions.html">Versions</a></li></ul>
     <ul>
       <li><a href="mailto:saf3br0wser@gmail.com">saf3br0wser@gmail.com</a></li>
       <li><a href="https://www.youtube.com/@saf3br0wser">YouTube tutorials</a></li>
