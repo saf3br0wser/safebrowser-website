@@ -745,3 +745,4 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 .tcaret.fade{animation:none;opacity:0;transition:opacity 500ms}
 @keyframes tcBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.intro-ov{display:none!important}}
+.hero h1 .hl{color:var(--green)}
