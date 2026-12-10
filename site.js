@@ -435,3 +435,46 @@ if (still) {
   document.querySelectorAll('.pdone span').forEach(d => d.classList.add('ok'));
 }
 }
+
+/* download page: device + OS check (download.html) */
+(() => {
+  const box = document.getElementById('dlbox');
+  if (!box) return;
+  const ua = navigator.userAgent;
+  const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; // iPadOS Safari asks for the desktop site by default
+  const isIPad = /iPad/.test(ua) || touchMac;
+  const isIPhone = !isIPad && /iPhone|iPod/.test(ua);
+  const isAndroid = /Android/i.test(ua) || /Android/i.test(plat);
+  const ver = () => {
+    let m = ua.match(/Version\/(\d+)(?:\.(\d+))?/); // Safari: equals the iOS / iPadOS version
+    if (m && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return [+m[1], +(m[2] || 0)];
+    m = !touchMac && ua.match(/OS (\d+)[_.](\d+)/);
+    return m ? [+m[1], +m[2]] : null;
+  };
+  const deskName = () => /Windows/.test(ua) || /Windows/.test(plat) ? 'a Windows PC' : /Macintosh/.test(ua) ? 'a Mac'
+    : /CrOS/.test(ua) ? 'a Chromebook' : /Linux/.test(ua) ? 'a Linux computer' : 'a computer';
+  let state = 'other', os = '';
+  if (isIPad || isIPhone) {
+    const v = ver(), name = isIPad ? 'iPadOS' : 'iOS';
+    os = v ? `${name} ${v[0]}${v[1] ? '.' + v[1] : ''}` : `${name} 15 or later`;
+    state = v && v[0] < 15 ? 'old' : isIPad ? 'ipad' : 'iphone';
+  } else if (isAndroid) state = 'android';
+  else if (/Windows|Macintosh|CrOS|Linux|X11/.test(ua)) { state = 'desktop'; os = deskName(); }
+  const btns = [...document.querySelectorAll('.dlswitch button')];
+  const show = (s, label) => {
+    box.dataset.state = s;
+    const el = box.querySelector(`.dls[data-s="${s}"] .dlos`);
+    if (el && label) el.textContent = label;
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === s));
+  };
+  show(state, os);
+  const LABEL = { ipad: 'iPadOS 15 or later', iphone: 'iOS 15 or later', desktop: 'a computer' };
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.v, b.dataset.v === state ? os : LABEL[b.dataset.v])));
+  const copy = document.getElementById('copyLink');
+  if (copy) copy.addEventListener('click', async () => {
+    const link = box.querySelector('.dls[data-s="desktop"] a.txtlink').href;
+    try { await navigator.clipboard.writeText(link); copy.textContent = 'Link copied'; }
+    catch (e) { window.prompt('Copy this link:', link); }
+  });
+})();
