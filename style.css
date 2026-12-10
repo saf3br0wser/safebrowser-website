@@ -650,3 +650,14 @@ html{scroll-behavior:auto}
 .conns .csent{color:var(--ink);font-size:14px}
 .conns .csent span{font-weight:600;color:var(--green-ink)}
 @media (max-width:980px){.conns{grid-template-columns:minmax(0,1fr)}}
+/* 6.0 labels (review 2026-12-10) */
+.pad:not(.v6) .mrow[data-row=trend]{display:none}
+.soon{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;background:var(--green-soft,#E3F6E9);color:var(--green-ink);vertical-align:middle;letter-spacing:.02em}
+.dtabs .soon{margin-left:2px;background:#24402E;color:#7FE0A8}
+h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
+.nosafari{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,32px);margin-top:clamp(28px,4vw,44px)}
+.nosafari div{background:var(--card,#fff);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;padding:24px}
+.nosafari h3{margin:12px 0 6px}
+.nosafari p{color:var(--muted)}
+.nosafari img{width:44px;height:44px}
+@media (max-width:860px){.nosafari{grid-template-columns:minmax(0,1fr)}}

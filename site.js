@@ -81,9 +81,9 @@ if (hero) {
   const CAPS = {
     urls: 'SquareOpener: your saved sites open in a small square, not saved to your browser history. Tap outside to close it.',
     express: 'Express URLs: type an address or a search and go. Nothing is saved.',
-    trend: 'Trending URLs: the most opened sites. Every site is checked on your iPad first, and the ones that don\'t work are removed.',
+    trend: 'Preview of 6.0 (not in 5.3.2 yet). Trending URLs: the most opened sites, checked on your iPad first; the ones that don\'t work are removed.',
     fast: 'FastOpener: run SafeBrowser while you are in an app and tap FastOpener. The app is saved, and a banner takes you back any time.',
-    prof: 'Profiles: everyone on the iPad gets their own SafeBrowser, with an optional password.'
+    prof: 'Preview of 6.0 (not in 5.3.2 yet). Profiles: everyone on the iPad gets their own SafeBrowser, with an optional password.'
   };
   const ORDER = ['urls', 'express', 'trend', 'fast', 'prof'];
   let gen = 0, auto = true;
@@ -96,14 +96,14 @@ if (hero) {
     else if (p.className === 'pane') p.className = 'pane left';
   });
   const say = t => { hint.textContent = t; hint.classList.add('on'); };
-  function reset() {
+  function reset(name) {
     [dim, hint].forEach(e => e.classList.remove('on'));
     sheet.classList.remove('open'); sqv.classList.remove('open', 'play'); app.classList.remove('open'); av2.classList.remove('open'); fbn.classList.remove('on', 'hit');
     panes.forEach(p => { p.className = p.dataset.p === 'menu' ? 'pane' : 'pane off'; });
     pad.querySelectorAll('.hit,.on.pc,.f').forEach(e => e.classList.remove('hit', 'on', 'f'));
     pad.querySelectorAll('.tb i').forEach(i => { i.style.width = '0'; });
     pad.querySelectorAll('.trow').forEach(r => { r.classList.remove('chk', 'ok', 'x', 'gone'); const em = r.querySelector('em'); em.textContent = r.dataset.r; em.classList.remove('pop'); });
-    title.textContent = 'SafeBrowser'; vtag.textContent = '5.3.2'; xt.textContent = ''; notes.textContent = '';
+    title.textContent = 'SafeBrowser'; const v6 = name === 'trend' || name === 'prof'; pad.classList.toggle('v6', v6); vtag.textContent = v6 ? '6.0 preview' : '5.3.2'; xt.textContent = ''; notes.textContent = '';
     park();
   }
 
@@ -150,7 +150,7 @@ if (hero) {
         await openSB();
         await openRow('[data-t=urls]', 'sites');
         const site = $('[data-t=site]'); await tap(site); site.classList.add('hit'); await w(250);
-        await square('wikipedia.org', 'Tap outside the square to close it', 'Not saved to your browser history. No trace.', 'Gone, and nothing in your history');
+        await square('wikipedia.org', 'Tap outside the square to close it', 'Not saved to your browser history.', 'Gone, and nothing in your history');
       },
       async express() {
         await openSB();
@@ -221,12 +221,12 @@ if (hero) {
         await w(1000);
       },
       async prof() {
-        title.textContent = 'Choose a profile'; vtag.textContent = '3 profiles';
+        title.textContent = 'Choose a profile'; vtag.textContent = '6.0 preview';
         await openSB('prof');
         const sam = $('[data-t=sam]'); await tap(sam); sam.classList.add('on'); leave();
         for (const d of pad.querySelectorAll('.pdots i')) { await w(260); d.classList.add('f'); }
         await w(500);
-        title.textContent = 'SafeBrowser'; vtag.textContent = 'Sam'; pane('menu');
+        title.textContent = 'SafeBrowser'; vtag.textContent = 'Sam · 6.0 preview'; pane('menu');
         say('Sam\'s own sites, stats and settings');
         await w(2400);
         hint.classList.remove('on'); sheet.classList.remove('open'); dim.classList.remove('on');
@@ -236,7 +236,7 @@ if (hero) {
 
     tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.s === name));
     if (cap) cap.textContent = CAPS[name];
-    reset();
+    reset(name);
     try {
       await onScreen(hero);
       await w(700);
@@ -364,7 +364,7 @@ document.querySelectorAll('[data-demo]').forEach(el => {
       step(1, 0, 'Left in a normal tab, right in SafeBrowser\'s square.'); await wait(2600);
       step(2, 1, 'Both are closed again.'); await wait(1500);
       step(3, 2, 'Now let\'s look at the history…'); await wait(1200);
-      step(4, 2, 'The normal browser saved the visit. SafeBrowser left no trace.'); await wait(4200);
+      step(4, 2, 'The normal browser saved the visit. SafeBrowser left no history entry.'); await wait(4200);
     });
   }
 
