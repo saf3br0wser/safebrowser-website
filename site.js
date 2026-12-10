@@ -5,6 +5,59 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hasIO = 'IntersectionObserver' in window;
 
+/* homepage intro: the logo draws itself and steps back, then the slogan types in (once per session) */
+(() => {
+  if (!doc.classList.contains('intro')) return;
+  try { sessionStorage.setItem('sbIntro', '1'); } catch (e) {}
+  const ov = document.querySelector('.intro-ov'), h1 = document.querySelector('.hero h1.type');
+  if (!ov || !h1) { doc.classList.remove('intro'); return; }
+  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+  const lines = [[]];
+  const split = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      for (const ch of n.textContent) {
+        const c = document.createElement('span'); c.className = 'ch'; c.textContent = ch; c.setAttribute('aria-hidden', 'true');
+        f.appendChild(c); lines[lines.length - 1].push(c);
+      }
+      n.replaceWith(f);
+    } else if (n.nodeName === 'BR') lines.push([]);
+    else if (n.nodeType === 1) split(n);
+  });
+  split(h1);
+  const caret = document.createElement('span'); caret.className = 'tcaret'; caret.setAttribute('aria-hidden', 'true');
+  let done = false;
+  const reveal = () => { doc.classList.remove('intro'); setTimeout(() => ov.remove(), 800); };
+  const finish = () => {
+    if (done) return; done = true;
+    lines.flat().forEach(c => c.classList.add('on'));
+    ov.classList.add('gone'); caret.remove(); reveal();
+  };
+  addEventListener('pointerdown', finish, { once: true });
+  addEventListener('keydown', finish, { once: true });
+  (async () => {
+    await wait(1850);                       // logo animation runs in CSS
+    if (done) return;
+    ov.classList.add('gone');
+    await wait(420);
+    for (const [k, line] of lines.entries()) {
+      if (k) await wait(260);
+      for (const c of line) {
+        if (done) return;
+        c.classList.add('on'); c.after(caret);
+        await wait(c.textContent === ' ' ? 24 : 28 + Math.random() * 22);
+      }
+    }
+    if (done) return;
+    done = true;
+    await wait(250);
+    reveal();
+    await wait(1400);
+    caret.classList.add('fade');
+    setTimeout(() => caret.remove(), 600);
+  })();
+})();
+
 /* mobile menu */
 const nav = document.querySelector('.nav');
 const menuBtn = document.querySelector('.menu-btn');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SafeBrowser</title>
-<meta name="claude:search" content="Home page of SafeBrowser (slogan: It's more than a browser. It's SafeBrowser.). A night-and-green hero with an animated iPad home screen demo, then counters, feature tiles, a 'Why not just use Safari?' strip, answers for sceptical visitors and a 6.0 teaser. Profiles and Trending are labelled as 6.0 previews.">
+<meta name="claude:search" content="Home page of SafeBrowser (slogan: It's more than a browser. It's SafeBrowser.). Opens with a short intro (logo draws itself, then the slogan types in), then a night-and-green hero with an animated iPad home screen demo, then counters, feature tiles, a 'Why not just use Safari?' strip, answers for sceptical visitors and a 6.0 teaser. Profiles and Trending are labelled as 6.0 previews.">
 <meta name="description" content="SafeBrowser is a free browser built in Apple Shortcuts for iPhone and iPad (iOS 26+, 15+ from version 6.0): saved sites in a quick square view, fast search and a one-tap way back to your app.">
 <meta property="og:title" content="SafeBrowser">
 <meta property="og:description" content="SafeBrowser is a free browser built in Apple Shortcuts for iPhone and iPad (iOS 26+, 15+ from version 6.0): saved sites in a quick square view, fast search and a one-tap way back to your app.">
@@ -13,9 +13,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5262c257">
+<link rel="stylesheet" href="style.css?v=dd76e355">
+<script>try{if(!sessionStorage.getItem('sbIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
 </head>
 <body>
+<div class="intro-ov" aria-hidden="true"><div class="im-wrap"><svg class="intro-mark" viewBox="0 0 64 64">
+<defs><clipPath id="imclip"><rect width="64" height="64" rx="16"/></clipPath><linearGradient id="imsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect class="im-tile" width="64" height="64" rx="16"/>
+<g clip-path="url(#imclip)"><rect class="im-sheen" x="-30" y="-10" width="22" height="84" fill="url(#imsh)"/></g>
+<circle class="im-ring" cx="27" cy="27" r="13" pathLength="1"/><path class="im-handle" d="M36.5 36.5 48 50" pathLength="1"/>
+</svg></div></div>
 <header class="nav band">
   <a class="brand" href="index.html" aria-label="SafeBrowser home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a>
   <nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="features.html">Features</a><a href="start.html">Get started</a><a href="versions.html">Versions</a><a href="privacy.html">Privacy</a></nav>
@@ -27,7 +34,7 @@
 <section class="hero band">
   <div class="sparks" aria-hidden="true"></div>
   <div class="wrap">
-    <h1 class="rv">It's more than a browser.<br>It's SafeBrowser.</h1>
+    <h1 class="rv type">It's more than a browser.<br>It's SafeBrowser.</h1>
     <p class="lead rv d1">Your saved sites one tap away, a quick way back to the app you were using, and pages that open in a small square you close with one tap anywhere outside it. All in one free Shortcut.</p>
     <div class="ctas rv d2" style="justify-content:center">
       <a class="btn" href="download.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get SafeBrowser free</a>
@@ -172,6 +179,6 @@
     <p class="legal">© 2026 SafeBrowser. Not affiliated with, endorsed by or connected to Apple Inc. Apple, iPhone, iPad, iOS, iPadOS, iCloud and Shortcuts are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<script src="site.js?v=e8c44581"></script>
+<script src="site.js?v=28b7e518"></script>
 </body>
 </html>
