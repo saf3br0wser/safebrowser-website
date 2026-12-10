@@ -665,7 +665,7 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 .dlhero{min-height:calc(100vh - 64px);display:flex;align-items:center}
 .dlhero .wrap{width:100%}
 .dls{display:none;max-width:760px}
-.dlbox[data-state=checking] .dls[data-s=checking],.dlbox[data-state=ipad] .dls[data-s=ipad],.dlbox[data-state=iphone] .dls[data-s=iphone],.dlbox[data-state=old] .dls[data-s=old],.dlbox[data-state=desktop] .dls[data-s=desktop],.dlbox[data-state=android] .dls[data-s=android],.dlbox[data-state=other] .dls[data-s=other]{display:block;animation:dlIn 420ms var(--ease) both}
+.dlbox[data-state=checking] .dls[data-s=checking],.dlbox[data-state=ipad] .dls[data-s=ipad],.dlbox[data-state=iphone] .dls[data-s=iphone],.dlbox[data-state=old] .dls[data-s=old],.dlbox[data-state=desktop] .dls[data-s=desktop],.dlbox[data-state=android] .dls[data-s=android],.dlbox[data-state=wait] .dls[data-s=wait],.dlbox[data-state=other] .dls[data-s=other]{display:block;animation:dlIn 420ms var(--ease) both}
 @keyframes dlIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .dls h1{margin:6px 0 14px}
 .dls[data-s=checking] h1{color:var(--night-muted);font-size:clamp(28px,4vw,40px)}
@@ -690,3 +690,32 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 .dlswitch button{font:inherit;font-size:14px;color:var(--night-ink);background:#1A212B;border:0;box-shadow:inset 0 0 0 1px var(--night-line);padding:5px 12px;border-radius:99px;cursor:pointer}
 .dlswitch button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--green);color:var(--green)}
 @media (prefers-reduced-motion:reduce){.dls{animation:none!important}}
+
+.dls .unsure{display:none}
+.dlbox.unsure .dls .unsure{display:block}
+.dls[data-s=wait] .devi{stroke:#FFB547}
+.badges small{opacity:.7;font-size:12px}
+/* compatibility chart */
+.compat{margin:clamp(28px,4vw,44px) 0 0;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line),0 18px 50px rgba(14,17,24,.08);padding:clamp(20px,3vw,32px);max-width:920px}
+.compat figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:18px}
+.compat figcaption b{font-size:18px}
+.compat figcaption small,.compat .clab small{color:var(--muted);font-size:13px}
+.crow{display:grid;grid-template-columns:clamp(84px,14vw,130px) minmax(0,1fr);align-items:center;gap:14px;margin-top:10px}
+.clab b{display:block;font-size:17px}
+.clab small{display:block}
+.ctrack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;min-height:44px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--tint) 0 calc(20% - 2px),transparent calc(20% - 2px) 20%)}
+.cax .ctrack{background:none;min-height:0}
+.cax span{text-align:center;font-weight:600;font-size:15px;color:var(--muted);padding:4px 0;border-radius:99px}
+.cax span.you{background:var(--green);color:#0E1118;position:relative}
+.cax span.you::after{content:"You";position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--green-ink);letter-spacing:.04em;text-transform:uppercase}
+.compat .cax{margin-top:22px}
+.ctrack i{grid-column:var(--a)/var(--b);grid-row:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-style:normal;font-weight:600;font-size:14px;min-height:44px;transform-origin:left center;transition:transform 1100ms var(--ease) 250ms}
+.now .ctrack i{background:var(--green);color:#0E1118}
+.next .ctrack i{background:repeating-linear-gradient(-45deg,var(--green-soft) 0 10px,transparent 10px 20px),var(--green-soft);color:var(--green-ink);box-shadow:inset 0 0 0 1.5px var(--green)}
+.next .ctrack i{transition-delay:650ms}
+.js .compat.rv .ctrack i{transform:scaleX(0)}
+.js .compat.rv.in .ctrack i{transform:none}
+.cnote{margin-top:18px;color:var(--muted);font-size:15px}
+.compat.you-next .next .ctrack i{box-shadow:inset 0 0 0 2.5px var(--green)}
+@media (prefers-reduced-motion:reduce){.ctrack i{transition:none!important;transform:none!important}}
+.dlbox[data-state=android]~#dlcompat{display:none}

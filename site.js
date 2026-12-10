@@ -446,19 +446,27 @@ if (still) {
   const isIPad = /iPad/.test(ua) || touchMac;
   const isIPhone = !isIPad && /iPhone|iPod/.test(ua);
   const isAndroid = /Android/i.test(ua) || /Android/i.test(plat);
+  // Returns { v: [major, minor], sure }. iOS 26 freezes the OS token at 18_6, so only Safari's Version/ is exact there.
   const ver = () => {
     let m = ua.match(/Version\/(\d+)(?:\.(\d+))?/); // Safari: equals the iOS / iPadOS version
-    if (m && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return [+m[1], +(m[2] || 0)];
+    if (m && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return { v: [+m[1], +(m[2] || 0)], sure: true };
     m = !touchMac && ua.match(/OS (\d+)[_.](\d+)/);
-    return m ? [+m[1], +m[2]] : null;
+    if (!m) return null;
+    const v = [+m[1], +m[2]];
+    return { v, sure: !(v[0] === 18 && v[1] >= 6) };
   };
   const deskName = () => /Windows/.test(ua) || /Windows/.test(plat) ? 'a Windows PC' : /Macintosh/.test(ua) ? 'a Mac'
     : /CrOS/.test(ua) ? 'a Chromebook' : /Linux/.test(ua) ? 'a Linux computer' : 'a computer';
   let state = 'other', os = '';
+  let unsure = false, major = 0;
   if (isIPad || isIPhone) {
-    const v = ver(), name = isIPad ? 'iPadOS' : 'iOS';
-    os = v ? `${name} ${v[0]}${v[1] ? '.' + v[1] : ''}` : `${name} 15 or later`;
-    state = v && v[0] < 15 ? 'old' : isIPad ? 'ipad' : 'iphone';
+    const r = ver(), name = isIPad ? 'iPadOS' : 'iOS', dev = isIPad ? 'ipad' : 'iphone';
+    if (!r || !r.sure) { unsure = true; os = name; state = dev; }
+    else {
+      const [a, b] = r.v; major = a;
+      os = `${name} ${a}${b ? '.' + b : ''}`;
+      state = a >= 26 ? dev : a >= 15 ? 'wait' : 'old';
+    }
   } else if (isAndroid) state = 'android';
   else if (/Windows|Macintosh|CrOS|Linux|X11/.test(ua)) { state = 'desktop'; os = deskName(); }
   const btns = [...document.querySelectorAll('.dlswitch button')];
@@ -469,8 +477,16 @@ if (still) {
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === s));
   };
   show(state, os);
-  const LABEL = { ipad: 'iPadOS 15 or later', iphone: 'iOS 15 or later', desktop: 'a computer' };
-  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.v, b.dataset.v === state ? os : LABEL[b.dataset.v])));
+  box.classList.toggle('unsure', unsure);
+  const cc = document.getElementById('dlcompat');
+  if (cc && major >= 15) {
+    const col = major >= 26 ? 5 : Math.min(major, 18) - 14;
+    const ax = cc.querySelector(`.cax [data-c="${col}"]`);
+    if (ax) { ax.classList.add('you'); ax.title = 'Your device: ' + os; }
+    cc.classList.add(major >= 26 ? 'you-now' : 'you-next');
+  }
+  const LABEL = { ipad: 'iPadOS 26 or later', iphone: 'iOS 26 or later', desktop: 'a computer', wait: 'An earlier iOS', old: 'An older iOS' };
+  btns.forEach(b => b.addEventListener('click', () => { box.classList.toggle('unsure', b.dataset.v === state && unsure); show(b.dataset.v, b.dataset.v === state ? os : LABEL[b.dataset.v]); }));
   const copy = document.getElementById('copyLink');
   if (copy) copy.addEventListener('click', async () => {
     const link = box.querySelector('.dls[data-s="desktop"] a.txtlink').href;
