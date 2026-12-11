@@ -723,7 +723,7 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 .dlbox[data-state=android]~#dlcompat{display:none}
 /* homepage intro */
 .intro-ov{display:none}
-.intro .intro-ov{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;background:radial-gradient(38% 38% at 50% 50%,#163A25 0%,rgba(14,17,24,0) 70%),#0E1118;transition:opacity 650ms var(--ease),visibility 650ms;cursor:pointer}
+.intro-logo .intro-ov{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;background:radial-gradient(38% 38% at 50% 50%,#163A25 0%,rgba(14,17,24,0) 70%),#0E1118;transition:opacity 650ms var(--ease),visibility 650ms;cursor:pointer}
 .intro-ov.gone{opacity:0;visibility:hidden}
 .im-wrap{transition:transform 650ms var(--ease)}
 .intro-ov.gone .im-wrap{transform:scale(.78) translateY(-18px)}
@@ -738,15 +738,16 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 @keyframes imSheen{from{transform:skewX(-20deg) translateX(0)}to{transform:skewX(-20deg) translateX(130px)}}
 @keyframes imGlow{0%{filter:drop-shadow(0 0 0 rgba(48,201,99,0))}45%{filter:drop-shadow(0 0 38px rgba(48,201,99,.6))}100%{filter:drop-shadow(0 0 14px rgba(48,201,99,.28))}}
 .intro .hero h1.type{opacity:1!important;transform:none!important;transition:none}
-.intro .hero .rv:not(h1),.intro .nav{opacity:0!important;transform:translateY(24px)!important}
+.intro .hero .rv:not(h1),.intro-logo .nav{opacity:0!important;transform:translateY(24px)!important}
 .nav{transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
-.intro .nav{transform:translateY(-12px)!important}
+.intro-logo .nav{transform:translateY(-12px)!important}
 .hero h1 .ch{visibility:hidden}
 .hero h1 .ch.on{visibility:visible}
 .tcaret{display:inline-block;width:.055em;height:.86em;margin-right:-.055em;background:#30C963;vertical-align:-.06em;border-radius:2px;animation:tcBlink 1s steps(1) infinite}
 .tcaret.fade{animation:none;opacity:0;transition:opacity 500ms}
 @keyframes tcBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.intro-ov{display:none!important}}
+html.intro-logo,html.intro-logo body{overflow:hidden}
 .hero h1 .hl{color:var(--green)}
 
 /* lighter hero: secondary action as a text link */

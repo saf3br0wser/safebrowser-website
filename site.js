@@ -5,12 +5,14 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hasIO = 'IntersectionObserver' in window;
 
-/* homepage intro: the logo draws itself and steps back, then the slogan types in (once per session) */
+/* homepage intro: on the first visit in a tab the logo draws itself and steps back; on every visit the slogan types in */
 (() => {
   if (!doc.classList.contains('intro')) return;
+  const logo = doc.classList.contains('intro-logo');
   try { sessionStorage.setItem('sbIntro', '1'); } catch (e) {}
+  scrollTo(0, 0);
   const ov = document.querySelector('.intro-ov'), h1 = document.querySelector('.hero h1.type');
-  if (!ov || !h1) { doc.classList.remove('intro'); return; }
+  if (!h1) { doc.classList.remove('intro', 'intro-logo'); return; }
   h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
   const lines = [[]];
   const split = node => [...node.childNodes].forEach(n => {
@@ -26,20 +28,26 @@ const hasIO = 'IntersectionObserver' in window;
   });
   split(h1);
   const caret = document.createElement('span'); caret.className = 'tcaret'; caret.setAttribute('aria-hidden', 'true');
-  let done = false;
-  const reveal = () => { doc.classList.remove('intro'); setTimeout(() => ov.remove(), 800); };
-  const finish = () => {
+  let done = false, skipLogo = null;
+  const hideLogo = () => { if (ov) { ov.classList.add('gone'); setTimeout(() => ov.remove(), 800); } doc.classList.remove('intro-logo'); };
+  const reveal = () => doc.classList.remove('intro');
+  const finish = () => {               // keyboard users can skip everything
     if (done) return; done = true;
     lines.flat().forEach(c => c.classList.add('on'));
-    ov.classList.add('gone'); caret.remove(); reveal();
+    caret.remove(); hideLogo(); reveal();
   };
-  addEventListener('pointerdown', finish, { once: true });
   addEventListener('keydown', finish, { once: true });
   (async () => {
-    await wait(1850);                       // logo animation runs in CSS
-    if (done) return;
-    ov.classList.add('gone');
-    await wait(420);
+    if (logo && ov) {
+      // a tap on the logo skips only the logo; scrolling or touching the page never skips the typing
+      await Promise.race([wait(1850), new Promise(r => { skipLogo = r; ov.addEventListener('pointerdown', r, { once: true }); })]);
+      if (done) return;
+      hideLogo();
+      await wait(420);
+    } else {
+      if (ov) ov.remove();
+      await wait(250);
+    }
     for (const [k, line] of lines.entries()) {
       if (k) await wait(260);
       for (const c of line) {
