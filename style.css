@@ -77,9 +77,9 @@ p{margin:0}
 .hero{background:radial-gradient(60% 55% at 50% 100%,#1C5A35 0%,rgba(14,17,24,0) 70%),var(--night);color:var(--night-ink);padding-bottom:0;text-align:center;position:relative;overflow:hidden}
 .hero .wrap{position:relative}
 .lead{color:var(--night-muted);font-size:clamp(17px,1.6vw,20px);max-width:42em;margin:22px auto 0}
-.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;padding:0;list-style:none}
-.badges li{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--night-ink);background:#1A212B;box-shadow:inset 0 0 0 1px var(--night-line);padding:7px 14px;border-radius:99px;white-space:nowrap}
-.badges svg{width:16px;height:16px;stroke:var(--green);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.badges{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:22px;padding:0;list-style:none}
+.badges li{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--night-muted);white-space:nowrap}
+.badges svg{width:14px;height:14px;stroke:var(--green);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .page-hero{background:radial-gradient(50% 80% at 85% 0%,#17472B 0%,rgba(14,17,24,0) 70%),var(--night);color:var(--night-ink)}
 .page-hero .sub{color:var(--night-muted);font-size:clamp(17px,1.6vw,20px)}
 
@@ -424,13 +424,15 @@ html{scroll-behavior:auto}
 .sqd-tap{position:absolute;left:14%;top:70%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px #fff;opacity:0}
 
 /* ---------- hero feature buttons ---------- */
-.dtabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px;margin:clamp(36px,5vw,56px) auto 0}
-.dtabs button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:500;color:var(--night-ink);background:#1A212B;border:0;box-shadow:inset 0 0 0 1px var(--night-line);padding:6px 16px 6px 6px;border-radius:99px;cursor:pointer;transition:background 200ms var(--ease),color 200ms,box-shadow 200ms,transform 200ms var(--ease);white-space:nowrap}
-.dtabs button:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+.dtabs{display:flex;gap:2px;width:fit-content;max-width:100%;margin:clamp(36px,5vw,56px) auto 0;padding:4px;border-radius:99px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--night-line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dtabs::-webkit-scrollbar{display:none}
+.dtabs button{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14.5px;font-weight:500;color:var(--night-muted);background:transparent;border:0;padding:6px 14px 6px 6px;border-radius:99px;cursor:pointer;transition:background 200ms var(--ease),color 200ms,box-shadow 200ms,transform 200ms var(--ease);white-space:nowrap}
+.dtabs button:hover{color:var(--night-ink)}
 .dtabs button:active{transform:scale(.96)}
 .dtabs button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.dtabs button[aria-pressed=true]{background:var(--green);color:var(--on-green);box-shadow:0 6px 20px rgba(48,201,99,.35)}
-.dtabs img{width:30px;height:30px;border-radius:50%}
+.dtabs button[aria-pressed=true]{background:var(--green);color:var(--on-green)}
+.dtabs .ts{display:none}
+.dtabs img{width:24px;height:24px;border-radius:50%}
 .dcap{color:var(--night-muted);font-size:15px;margin:14px auto 0;max-width:640px;min-height:1.6em}
 .hero .ipad{margin-top:22px}
 
@@ -461,7 +463,8 @@ html{scroll-behavior:auto}
 .appview.open{transform:none;opacity:1}
 .appview .nbar{height:calc(var(--u) * 8);background:#F5C400;display:flex;align-items:flex-end;padding:0 calc(var(--u) * 3) calc(var(--u) * 1.4);font-weight:700;font-size:calc(var(--u) * 2.4);color:#5B4A00}
 .appview .ntext{padding:calc(var(--u) * 3) calc(var(--u) * 4);font-size:calc(var(--u) * 2);line-height:1.7;white-space:pre-wrap}
-@media (max-width:600px){.dtabs button{font-size:14px;padding:5px 12px 5px 5px}.dtabs img{width:26px;height:26px}}
+@media (max-width:860px){.dtabs .tl{display:none}.dtabs .ts{display:inline}}
+@media (max-width:600px){.dtabs{gap:0;padding:3px}.dtabs button{font-size:13.5px;padding:8px clamp(7px,2.2vw,12px)}.dtabs img,.dtabs .soon{display:none}}
 
 /* trending: availability check */
 .trow .tu{transition:color 250ms}
@@ -653,7 +656,8 @@ html{scroll-behavior:auto}
 /* 6.0 labels (review 2026-12-10) */
 .pad:not(.v6) .mrow[data-row=trend]{display:none}
 .soon{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;background:var(--green-soft,#E3F6E9);color:var(--green-ink);vertical-align:middle;letter-spacing:.02em}
-.dtabs .soon{margin-left:2px;background:#24402E;color:#7FE0A8}
+.dtabs .soon{margin-left:1px;padding:0;background:none;color:#7FE0A8;font-size:11px}
+.dtabs [aria-pressed=true] .soon{color:inherit;opacity:.75}
 h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 .nosafari{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,32px);margin-top:clamp(28px,4vw,44px)}
 .nosafari div{background:var(--card,#fff);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;padding:24px}
@@ -746,3 +750,8 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 @keyframes tcBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.intro-ov{display:none!important}}
 .hero h1 .hl{color:var(--green)}
+
+/* lighter hero: secondary action as a text link */
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:0 10px;color:inherit;font-weight:600;text-decoration:none;opacity:.85}
+.tlink:hover{opacity:1;color:var(--green)}
+.tlink span{transition:transform 200ms var(--ease)}.tlink:hover span{transform:translateX(3px)}
