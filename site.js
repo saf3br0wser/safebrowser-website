@@ -534,8 +534,7 @@ if (still) {
   const cc = document.getElementById('dlcompat');
   if (cc && major >= 15) {
     const col = major >= 26 ? 5 : Math.min(major, 18) - 14;
-    const ax = cc.querySelector(`.cax [data-c="${col}"]`);
-    if (ax) { ax.classList.add('you'); ax.title = 'Your device: ' + os; }
+    cc.querySelectorAll(`.cells [data-c="${col}"]`).forEach(c => { c.classList.add('you'); c.title = 'Your device: ' + os; });
     cc.classList.add(major >= 26 ? 'you-now' : 'you-next');
   }
   const LABEL = { ipad: 'iPadOS 26 or later', iphone: 'iOS 26 or later', desktop: 'a computer', wait: 'An earlier iOS', old: 'An older iOS' };

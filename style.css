@@ -700,28 +700,26 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 .dls[data-s=wait] .devi{stroke:#FFB547}
 .badges small{opacity:.7;font-size:12px}
 /* compatibility chart */
-.compat{margin:clamp(28px,4vw,44px) 0 0;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line),0 18px 50px rgba(14,17,24,.08);padding:clamp(20px,3vw,32px);max-width:920px}
-.compat figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:18px}
-.compat figcaption b{font-size:18px}
-.compat figcaption small,.compat .clab small{color:var(--muted);font-size:13px}
-.crow{display:grid;grid-template-columns:clamp(84px,14vw,130px) minmax(0,1fr);align-items:center;gap:14px;margin-top:10px}
-.clab b{display:block;font-size:17px}
-.clab small{display:block}
-.ctrack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;min-height:44px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--tint) 0 calc(20% - 2px),transparent calc(20% - 2px) 20%)}
-.cax .ctrack{background:none;min-height:0}
-.cax span{text-align:center;font-weight:600;font-size:15px;color:var(--muted);padding:4px 0;border-radius:99px}
-.cax span.you{background:var(--green);color:#0E1118;position:relative}
-.cax span.you::after{content:"You";position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--green-ink);letter-spacing:.04em;text-transform:uppercase}
-.compat .cax{margin-top:22px}
-.ctrack i{grid-column:var(--a)/var(--b);grid-row:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-style:normal;font-weight:600;font-size:14px;min-height:44px;transform-origin:left center;transition:transform 1100ms var(--ease) 250ms}
-.now .ctrack i{background:var(--green);color:#0E1118}
-.next .ctrack i{background:repeating-linear-gradient(-45deg,var(--green-soft) 0 10px,transparent 10px 20px),var(--green-soft);color:var(--green-ink);box-shadow:inset 0 0 0 1.5px var(--green)}
-.next .ctrack i{transition-delay:650ms}
-.js .compat.rv .ctrack i{transform:scaleX(0)}
-.js .compat.rv.in .ctrack i{transform:none}
-.cnote{margin-top:18px;color:var(--muted);font-size:15px}
-.compat.you-next .next .ctrack i{box-shadow:inset 0 0 0 2.5px var(--green)}
-@media (prefers-reduced-motion:reduce){.ctrack i{transition:none!important;transform:none!important}}
+.compat{margin:clamp(28px,4vw,44px) 0 0;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line),0 18px 50px rgba(14,17,24,.08);padding:clamp(18px,3vw,30px);max-width:760px}
+.compat figcaption{font-size:18px;font-weight:700;margin-bottom:14px}
+.chead{margin:0 0 4px;font-size:13px;color:var(--muted);text-align:right}
+.crow{display:grid;grid-template-columns:clamp(96px,16vw,140px) minmax(0,1fr);align-items:center;gap:14px;margin-top:10px}
+.clab b{display:block;font-size:18px;line-height:1.2}
+.clab span{display:block;font-size:13px;color:var(--muted)}
+.next .clab span{color:var(--green-ink)}
+.cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cells span{display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:var(--tint);color:var(--muted);font-weight:600;font-size:15px;opacity:.55;position:relative;transition:transform 500ms var(--ease),background 300ms}
+.now .cells .on{background:var(--green);color:#0E1118;opacity:1}
+.next .cells .on{background:var(--green-soft);color:var(--green-ink);box-shadow:inset 0 0 0 1.5px var(--green);opacity:1}
+.js .compat.rv .cells .on{transform:scale(.6);opacity:0}
+.js .compat.rv.in .cells .on{transform:none;opacity:1}
+.js .compat.rv.in .now .on{transition-delay:200ms}
+.js .compat.rv.in .next .on:nth-child(1){transition-delay:450ms}.js .compat.rv.in .next .on:nth-child(2){transition-delay:520ms}.js .compat.rv.in .next .on:nth-child(3){transition-delay:590ms}.js .compat.rv.in .next .on:nth-child(4){transition-delay:660ms}.js .compat.rv.in .next .on:nth-child(5){transition-delay:730ms}
+.cells span.you{outline:2.5px solid var(--ink);outline-offset:2px}
+.now .cells span.you::after{content:"You";position:absolute;top:-20px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green-ink)}
+.cnote{margin-top:16px;color:var(--muted);font-size:15px}
+@media (max-width:600px){.crow{grid-template-columns:1fr;gap:6px;margin-top:16px}.clab{display:flex;align-items:baseline;gap:8px}.clab b{font-size:17px}.chead{text-align:left;margin-bottom:0}.cells{gap:5px}.cells span{height:40px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.cells span{transition:none!important;transform:none!important}}
 .dlbox[data-state=android]~#dlcompat{display:none}
 /* homepage intro */
 .intro-ov{display:none}
