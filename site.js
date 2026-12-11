@@ -5,7 +5,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hasIO = 'IntersectionObserver' in window;
 
-/* homepage intro: on the first visit in a tab the logo draws itself and steps back; on every visit the slogan types in */
+/* homepage intro: on the first visit in a tab the logo draws itself and fades away; on every visit the slogan types in.
+   While it runs the page cannot scroll and the slogan sits in the middle of the screen; afterwards it glides to its place. */
 (() => {
   if (!doc.classList.contains('intro')) return;
   const logo = doc.classList.contains('intro-logo');
@@ -28,25 +29,57 @@ const hasIO = 'IntersectionObserver' in window;
   });
   split(h1);
   const caret = document.createElement('span'); caret.className = 'tcaret'; caret.setAttribute('aria-hidden', 'true');
-  let done = false, skipLogo = null;
-  const hideLogo = () => { if (ov) { ov.classList.add('gone'); setTimeout(() => ov.remove(), 800); } doc.classList.remove('intro-logo'); };
-  const reveal = () => doc.classList.remove('intro');
-  const finish = () => {               // keyboard users can skip everything
-    if (done) return; done = true;
+
+  // no scrolling or rubber-banding while the intro plays
+  const block = e => { if (e.cancelable) e.preventDefault(); };
+  const keys = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) e.preventDefault(); };
+  addEventListener('wheel', block, { passive: false });
+  addEventListener('touchmove', block, { passive: false });
+  // keep the slogan in the middle of the screen (also after rotating the iPad)
+  let dy = 0;
+  const centre = () => {
+    if (!doc.classList.contains('intro')) return;
+    const r = h1.getBoundingClientRect(), vh = (window.visualViewport && visualViewport.height) || innerHeight;
+    dy = Math.round(vh / 2 - (r.top - dy + r.height / 2));
+    h1.style.setProperty('--introY', dy + 'px');
+  };
+  centre();
+  addEventListener('resize', centre);
+  if (window.visualViewport) visualViewport.addEventListener('resize', centre);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
+
+  let done = false;
+  const hideLogo = () => {
+    if (!ov || ov.classList.contains('gone')) { doc.classList.remove('intro-logo'); return; }
+    ov.classList.add('gone');                 // stays visible while it fades (see .intro-ov.gone in style.css)
+    doc.classList.remove('intro-logo');
+    setTimeout(() => ov.remove(), 900);
+  };
+  const reveal = () => {
+    removeEventListener('wheel', block); removeEventListener('touchmove', block); removeEventListener('keydown', keys);
+    removeEventListener('resize', centre);
+    h1.classList.add('in');                   // glide from the middle up to its place, the rest fades in around it
+    doc.classList.remove('intro');
+    h1.style.removeProperty('--introY');
+  };
+  const finish = e => {                       // Esc / Enter / Tab skip everything
+    if (done || (e && !['Escape', 'Enter', 'Tab'].includes(e.key))) return;
+    done = true;
     lines.flat().forEach(c => c.classList.add('on'));
     caret.remove(); hideLogo(); reveal();
   };
-  addEventListener('keydown', finish, { once: true });
+  addEventListener('keydown', keys);
+  addEventListener('keydown', finish);
   (async () => {
     if (logo && ov) {
-      // a tap on the logo skips only the logo; scrolling or touching the page never skips the typing
-      await Promise.race([wait(1850), new Promise(r => { skipLogo = r; ov.addEventListener('pointerdown', r, { once: true }); })]);
+      // let the drawing, the shine and the glow finish (about 2.2 s); a tap on the logo skips only the logo
+      await Promise.race([wait(2300), new Promise(r => ov.addEventListener('pointerdown', r, { once: true }))]);
       if (done) return;
       hideLogo();
-      await wait(420);
+      await wait(480);                        // typing starts while the logo is still fading out
     } else {
       if (ov) ov.remove();
-      await wait(250);
+      await wait(300);
     }
     for (const [k, line] of lines.entries()) {
       if (k) await wait(260);
@@ -57,10 +90,12 @@ const hasIO = 'IntersectionObserver' in window;
       }
     }
     if (done) return;
+    await wait(550);                          // a short moment to read the slogan in the middle
+    if (done) return;
     done = true;
-    await wait(250);
+    removeEventListener('keydown', finish);
     reveal();
-    await wait(1400);
+    await wait(1600);
     caret.classList.add('fade');
     setTimeout(() => caret.remove(), 600);
   })();

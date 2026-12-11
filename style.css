@@ -728,11 +728,11 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 @media (prefers-reduced-motion:reduce){.cells span{transition:none!important;transform:none!important}}
 .dlbox[data-state=android]~#dlcompat{display:none}
 /* homepage intro */
-.intro-ov{display:none}
-.intro-logo .intro-ov{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;background:radial-gradient(38% 38% at 50% 50%,var(--glow) 0%,transparent 70%),var(--night);transition:opacity 650ms var(--ease),visibility 650ms;cursor:pointer}
-.intro-ov.gone{opacity:0;visibility:hidden}
-.im-wrap{transition:transform 650ms var(--ease)}
-.intro-ov.gone .im-wrap{transform:scale(.78) translateY(-18px)}
+.intro-ov{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;background:radial-gradient(38% 38% at 50% 50%,var(--glow) 0%,transparent 70%),var(--night);transition:opacity 800ms var(--ease),visibility 800ms;cursor:pointer}
+.intro-logo .intro-ov,.intro-ov.gone{display:flex}
+.intro-ov.gone{opacity:0;visibility:hidden;pointer-events:none}
+.im-wrap{transition:transform 800ms var(--ease),opacity 700ms var(--ease)}
+.intro-ov.gone .im-wrap{transform:scale(.86);opacity:0}
 .intro-mark{display:block;width:clamp(96px,13vw,132px);height:auto;overflow:visible;animation:imIn 760ms var(--ease) both,imGlow 1000ms ease 1150ms both}
 .im-tile{fill:#30C963}
 .im-ring,.im-handle{fill:none;stroke:#fff;stroke-width:5.5;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.06}
@@ -743,7 +743,11 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 @keyframes imDraw{to{stroke-dashoffset:0}}
 @keyframes imSheen{from{transform:skewX(-20deg) translateX(0)}to{transform:skewX(-20deg) translateX(130px)}}
 @keyframes imGlow{0%{filter:drop-shadow(0 0 0 rgba(48,201,99,0))}45%{filter:drop-shadow(0 0 38px rgba(48,201,99,.6))}100%{filter:drop-shadow(0 0 14px rgba(48,201,99,.28))}}
-.intro .hero h1.type{opacity:1!important;transform:none!important;transition:none}
+/* while the intro runs: no scrolling, slogan held in the middle of the screen (--introY is set by site.js) */
+html.intro,html.intro body{overflow:hidden;overscroll-behavior:none}
+html.intro body{touch-action:none}
+.intro .hero h1.type{opacity:1!important;transform:translate3d(0,var(--introY,0px),0)!important;transition:none!important}
+.js .hero h1.type{transition:opacity 900ms var(--ease),transform 1000ms cubic-bezier(.22,1,.36,1)}
 .intro .hero .rv:not(h1),.intro-logo .nav{opacity:0!important;transform:translateY(24px)!important}
 .nav{transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
 .intro-logo .nav{transform:translateY(-12px)!important}
@@ -753,7 +757,6 @@ h2 .soon,h3 .soon{margin-left:10px;font-size:13px}
 .tcaret.fade{animation:none;opacity:0;transition:opacity 500ms}
 @keyframes tcBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.intro-ov{display:none!important}}
-html.intro-logo,html.intro-logo body{overflow:hidden}
 .hero h1 .hl{color:var(--hl)}
 
 /* lighter hero: secondary action as a text link */
