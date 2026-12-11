@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SafeBrowser · Animation check</title>
+<style>
+body{font:16px/1.45 -apple-system,system-ui,sans-serif;background:#0E1118;color:#E8ECF4;margin:0;padding:20px}
+h1{font-size:20px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;max-width:560px}
+td{padding:7px 6px;border-bottom:1px solid #232a38;vertical-align:top}
+td:first-child{color:#8a93a6;width:46%}
+.ok{color:#3DDC84}.bad{color:#ff6b6b;font-weight:600}
+.demo{display:flex;gap:18px;align-items:center;margin:18px 0}
+.spin{width:34px;height:34px;border-radius:9px;background:#3DDC84;animation:sp 1.2s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fade{width:34px;height:34px;border-radius:50%;background:#5b8cff;transition:opacity .6s}
+#ns{background:#3a1d1d;color:#ffb3b3;padding:10px;border-radius:8px}
+small{color:#8a93a6}
+</style>
+</head>
+<body>
+<h1>Animation check</h1>
+<noscript><p id="ns">JavaScript is OFF in this browser. Turn it on in Settings → Apps → Safari → Advanced → JavaScript.</p></noscript>
+<div class="demo"><div class="spin"></div><div class="fade" id="fd"></div><small>Green square should spin, blue dot should blink.</small></div>
+<table id="t"></table>
+<p><small>Take a screenshot of this page and send it in the group.</small></p>
+<script>
+var errs = [];
+window.addEventListener('error', function (e) { errs.push((e.message || 'error') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '')); });
+</script>
+<script src="site.js?check=1"></script>
+<script>
+(function () {
+  var t = document.getElementById('t');
+  function row(k, v, good) { var r = t.insertRow(); r.insertCell().textContent = k; var c = r.insertCell(); c.textContent = v; if (good === true) c.className = 'ok'; if (good === false) c.className = 'bad'; }
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  row('JavaScript', 'on', true);
+  row('Reduce Motion (iOS setting)', rm ? 'ON – site turns animations off' : 'off', !rm);
+  row('Site script (site.js)', document.documentElement.classList.contains('js') ? 'loaded and ran' : 'did NOT run', document.documentElement.classList.contains('js'));
+  row('Script errors', errs.length ? errs.join(' | ') : 'none', !errs.length);
+  row('IntersectionObserver', 'IntersectionObserver' in window ? 'yes' : 'no', 'IntersectionObserver' in window);
+  row('Web Animations', document.body.animate ? 'yes' : 'no', !!document.body.animate);
+  row('Saved intro flag', (function () { try { return sessionStorage.getItem('sbIntro') ? 'set (intro already shown this tab)' : 'not set'; } catch (e) { return 'storage blocked'; } })());
+  var m = navigator.userAgent.match(/OS (\d+)_(\d+)/), v = navigator.userAgent.match(/Version\/(\d+(\.\d+)?)/);
+  row('iOS (from browser)', m ? m[1] + '.' + m[2] : '–');
+  row('Safari version', v ? v[1] : '–');
+  row('Screen', innerWidth + ' × ' + innerHeight + ' @' + devicePixelRatio + 'x');
+  var fr = 0, t0 = performance.now(), fpsRow = t.insertRow(); fpsRow.insertCell().textContent = 'Frame rate'; var fc = fpsRow.insertCell(); fc.textContent = 'measuring…';
+  (function f(ts) { fr++; if (ts - t0 < 2000) requestAnimationFrame(f); else { var fps = Math.round(fr / ((ts - t0) / 1000)); fc.textContent = fps + ' fps' + (fps < 40 ? ' (Low Power Mode?)' : ''); fc.className = fps < 20 ? 'bad' : 'ok'; } })(t0);
+  row('Browser', navigator.userAgent);
+  var fd = document.getElementById('fd'); setInterval(function () { fd.style.opacity = fd.style.opacity === '0.15' ? '1' : '0.15'; }, 700);
+})();
+</script>
+</body>
+</html>
