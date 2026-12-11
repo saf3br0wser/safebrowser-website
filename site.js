@@ -58,6 +58,29 @@ const hasIO = 'IntersectionObserver' in window;
   })();
 })();
 
+/* help page: live search over the questions and answers */
+(() => {
+  const input = document.getElementById('helpSearch');
+  if (!input) return;
+  const items = [...document.querySelectorAll('.hq')];
+  const secs = [...document.querySelectorAll('.hsec:not(.hcontact)')];
+  const none = document.getElementById('helpNone');
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const text = new Map(items.map(d => [d, norm(d.textContent)]));
+  if (location.hash && document.querySelector(location.hash + '.hq')) document.querySelector(location.hash).open = true;
+  input.addEventListener('input', () => {
+    const words = norm(input.value).split(/\s+/).filter(Boolean).map(w => new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    let hits = 0;
+    items.forEach(d => {
+      const ok = words.every(w => w.test(text.get(d)));
+      d.hidden = !ok; if (ok) hits++;
+      d.open = words.length > 0 && ok && hits <= 3;
+    });
+    secs.forEach(s => { s.hidden = !s.querySelector('.hq:not([hidden])'); });
+    none.hidden = hits > 0;
+  });
+})();
+
 /* mobile menu */
 const nav = document.querySelector('.nav');
 const menuBtn = document.querySelector('.menu-btn');
