@@ -487,6 +487,19 @@ document.querySelectorAll('[data-demo]').forEach(el => {
     });
   }
 
+  if (kind === 'cloud') {
+    const cmp = el.querySelector('.ccmp'), steps = [...el.querySelectorAll('.hsteps li')], cap = el.querySelector('.fo-caption');
+    const step = (n, si, text) => { cmp.dataset.s = n; steps.forEach((li, k) => li.classList.toggle('on', k === si)); cap.textContent = text; };
+    loop(el, async () => {
+      step(0, 0, 'Both save wikipedia.org…'); await wait(700);
+      step(1, 0, 'You save wikipedia.org on your iPad.'); await wait(1800);
+      step(2, 1, 'The typical app sends it to its company\'s server. SafeBrowser writes a file to your own iCloud Drive.'); await wait(2200);
+      step(3, 1, 'That server holds your account, password and history. Your iCloud Drive only holds your SafeBrowser file, locked to your Apple ID.'); await wait(3600);
+      step(4, 2, 'Both reach your other iPad: one through the company, one through Apple\'s iCloud, like any file.'); await wait(2600);
+      step(5, 2, 'Same result for you, but only the typical app hands your data to its maker.'); await wait(4200);
+    });
+  }
+
   if (kind === 'square') {
     const box = el.querySelector('.sqd'), dot = el.querySelector('.sqd-tap'), cap = el.querySelector('.fo-caption');
     loop(el, async () => {
@@ -550,6 +563,8 @@ if (still) {
   document.querySelectorAll('[data-demo=trend] [data-x]').forEach(r => r.classList.add('x'));
   document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
   document.querySelectorAll('.hcmp').forEach(c => { c.dataset.s = 4; });
+  document.querySelectorAll('.ccmp').forEach(c => { c.dataset.s = 5; });
+  document.querySelectorAll('[data-demo=cloud] .fo-caption').forEach(c => { c.textContent = 'Same result for you, but only the typical app hands your data to its maker.'; });
   document.querySelectorAll('.palert').forEach(a => a.classList.add('on'));
   document.querySelectorAll('.pdone span').forEach(d => d.classList.add('ok'));
 }

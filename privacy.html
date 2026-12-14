@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SafeBrowser Privacy</title>
-<meta name="claude:search" content="SafeBrowser privacy page: hero 'Browse without cluttering your history', an animated browser-history demo that stays empty, what stays on the iPad, what leaves it, an honest note on what no browser hides, and how to delete everything.">
-<meta name="description" content="SafeBrowser and your privacy: sites opened in the square view are not saved to your browser history, your data stays on your iPad, and every connection is explained.">
+<meta name="claude:search" content="SafeBrowser privacy page: hero 'Browse without cluttering your history', an animated browser-history demo that stays empty, a 'Server vs. iCloud' demo and table comparing how a typical app talks to its server with how SafeBrowser stores data locally or in iCloud Drive, what stays on the iPad, what leaves it, an honest note on what no browser hides, and how to delete everything.">
+<meta name="description" content="SafeBrowser and your privacy: sites opened in the square view are not saved to your browser history, your data stays on your iPad or in your own iCloud Drive instead of on a server, and every connection is explained.">
 <meta property="og:title" content="SafeBrowser Privacy">
-<meta property="og:description" content="SafeBrowser and your privacy: sites opened in the square view are not saved to your browser history, your data stays on your iPad, and every connection is explained.">
+<meta property="og:description" content="SafeBrowser and your privacy: sites opened in the square view are not saved to your browser history, your data stays on your iPad or in your own iCloud Drive instead of on a server, and every connection is explained.">
 <meta name="theme-color" content="#F2F7F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1118" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=461722c5">
+<link rel="stylesheet" href="style.css?v=08ca8efc">
 </head>
 <body>
 <header class="nav band">
@@ -46,6 +46,34 @@
   </div>
 </section>
 
+<section class="band tint" id="storage">
+  <div class="wrap feat flip">
+    <div class="rv">
+      <span class="kicker">Server vs. iCloud</span>
+      <h2>Most apps keep your data on their server. SafeBrowser keeps it with you.</h2>
+      <p class="sub">A typical app sends everything you do to its own server: your account, your password, your saved sites, often your history. That server syncs it to your other devices, and the company can read all of it. SafeBrowser has no server for your data. It saves a file on your iPad, or from 6.0 in your own iCloud Drive, and iOS syncs that file the way it syncs any file in the Files app.</p>
+      <ul class="ticks"><li>No SafeBrowser account, no email, nothing to sign up for</li><li>Your profile and saved sites never reach a SafeBrowser server</li><li>iCloud sync runs through your own Apple ID, not through us</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo cdemo" data-demo="cloud" aria-label="Demo: a typical app sends your saved site to its company server, SafeBrowser saves it as a file in your own iCloud Drive"><ol class="hsteps"><li>Save a site</li><li>Store it</li><li>Sync it</li></ol><div class="ccmp"><div class="ccol a"><div class="hlab"><b>Typical app</b><small>Talks to its company's server</small></div><div class="cflow"><div class="cnode dev top"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>Your iPad</b><i class="cchip">wikipedia.org</i></div><div class="clink l1"><i class="cpkt"></i></div><div class="cnode srv"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.6"/><path d="M8 7.2h.01M8 16.7h.01"/></svg></span><b>The app's server</b><ul class="cstore"><li class="x">Account + email</li><li class="x">Password</li><li>Saved sites</li><li class="x">History</li></ul></div><div class="clink l2"><i class="cpkt"></i></div><div class="cnode dev bot"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>Your other iPad</b><i class="cchip">wikipedia.org</i></div></div><p class="hres">The company keeps a copy</p></div><div class="ccol b"><div class="hlab"><b>SafeBrowser</b><small>Saves a file in your iCloud Drive</small></div><div class="cflow"><div class="cnode dev top"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>Your iPad</b><i class="cchip">wikipedia.org</i></div><div class="clink l1"><i class="cpkt"></i></div><div class="cnode srv"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.7 9.3 4.6 4.6 0 0 0 7 18.5z"/></svg></span><b>Your iCloud Drive</b><ul class="cstore"><li>Your profile file</li><li>Saved sites</li><li class="k">Locked to your Apple ID</li></ul></div><div class="clink l2"><i class="cpkt"></i></div><div class="cnode dev bot"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>Your other iPad</b><i class="cchip">wikipedia.org</i></div></div><p class="hres">No SafeBrowser server</p></div></div><p class="fo-caption">Both save wikipedia.org.</p></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv">Side by side</h2>
+    <p class="sub rv d1">The same task, saving a site and finding it again on another device, done two ways.</p>
+    <div class="ctable-wrap rv d2"><table class="ctable">
+      <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Typical app <small>Server communication</small></th><th scope="col" class="sb">SafeBrowser <small>On your iPad and in iCloud</small></th></tr></thead>
+      <tbody><tr><th scope="row">Where your data lives</th><td data-l="Typical app">On the company's servers</td><td data-l="SafeBrowser">On your iPad, or in your own iCloud Drive if you choose it (6.0)</td></tr><tr><th scope="row">Account</th><td data-l="Typical app">Email and password, stored by the company</td><td data-l="SafeBrowser">None. Just a name you pick, and it stays with you</td></tr><tr><th scope="row">Who can read it</th><td data-l="Typical app">The company, and anyone who gets into its servers</td><td data-l="SafeBrowser">You. SafeBrowser's maker has no copy and no access</td></tr><tr><th scope="row">Syncing to your other devices</th><td data-l="Typical app">Through the company's server</td><td data-l="SafeBrowser">Through iCloud Drive, like any file in the Files app (6.0)</td></tr><tr><th scope="row">If the service closes</th><td data-l="Typical app">Your data goes with it, or stays wherever the company decides</td><td data-l="SafeBrowser">Your files stay where they are</td></tr><tr><th scope="row">Deleting everything</th><td data-l="Typical app">Ask the company and trust that it is gone</td><td data-l="SafeBrowser">Delete the SafeBrowser folder. Done</td></tr></tbody>
+    </table></div>
+    <div class="grid3 two">
+      <div class="tile rv"><picture><source srcset="assets/icons/pages-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/pages.png" alt="" class="ic" loading="lazy"></picture><h3>Local: on this iPad</h3><p>The default. Your SafeBrowser data is a folder on your iPad. It never leaves the device, it isn't synced anywhere, and deleting the folder deletes everything.</p></div>
+      <div class="tile rv d1"><picture><source srcset="assets/icons/user-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/user.png" alt="" class="ic" loading="lazy"></picture><h3>iCloud Drive <span class="soon">6.0</span></h3><p>Pick iCloud for a profile and its file goes into your own iCloud Drive, so it shows up on your other iPads too. SafeBrowser never talks to iCloud itself: it writes the file, and iOS syncs it. Apple encrypts iCloud Drive; with <a href="https://support.apple.com/en-us/102651">Advanced Data Protection</a> turned on it is end-to-end encrypted, so not even Apple can read it.</p></div>
+    </div>
+    <p class="sub rv cnote">SafeBrowser still goes online for a few small things: the update check, and from 6.0 Trending URLs and a usage count. They're all listed under <a href="#connections">Every connection, explained</a>, and none of them receives your profile, your saved sites, your name or your password. One honest limit: the profile password in 6.0 stops other people opening your profile in SafeBrowser, but it doesn't encrypt the file itself.</p>
+  </div>
+</section>
+
 <section class="band tint" id="permissions">
   <div class="wrap feat flip">
     <div class="rv">
@@ -58,7 +86,7 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="connections">
   <div class="wrap">
     <h2 class="rv">Every connection, explained</h2>
     <p class="sub rv d1">These are the only websites SafeBrowser itself talks to. "Sent" is what SafeBrowser sends on purpose. Like every server on the internet, each service also receives the technical details of any connection, such as your IP address and the time of the request. You can review or reset the permissions any time: in the Shortcuts app, open SafeBrowser's details and go to Privacy.</p>
@@ -127,6 +155,6 @@
     <p class="legal">© 2026 SafeBrowser. Not affiliated with, endorsed by or connected to Apple Inc. Apple, iPhone, iPad, iOS, iPadOS, iCloud and Shortcuts are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<script src="site.js?v=afc04424"></script>
+<script src="site.js?v=bc96fc3f"></script>
 </body>
 </html>
