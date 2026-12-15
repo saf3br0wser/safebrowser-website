@@ -488,19 +488,34 @@ document.querySelectorAll('[data-demo]').forEach(el => {
   }
 
   if (kind === 'instant') {
-    const box = el.querySelector('.isaf'), f = el.querySelector('.ifng'), cap = el.querySelector('.fo-caption');
-    const point = sel => { const t = el.querySelector(sel).getBoundingClientRect(), b = box.getBoundingClientRect(); f.style.transform = `translate(${t.left - b.left + t.width / 2}px,${t.top - b.top + t.height / 2}px)`; };
-    const tap = async sel => { point(sel); f.classList.add('on'); await wait(700); f.classList.add('down'); await wait(180); f.classList.remove('down'); await wait(120); };
-    const set = (n, text) => { el.dataset.s = n; if (text) cap.textContent = text; };
+    const box = el.querySelector('.isaf'), f = el.querySelector('.finger'), cap = el.querySelector('.fo-caption');
+    const mt = el.querySelector('.mt'), menu = el.querySelector('[data-p=menu]'), sites = el.querySelector('[data-p=sites]');
+    const at = q => { const b = box.getBoundingClientRect(), r = el.querySelector(q).getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; };
+    const leave = () => { f.style.top = '115%'; };
+    const tap = async q => {   /* same finger + white ring as the home page demo */
+      const [x, y] = at(q);
+      f.style.left = x + 'px'; f.style.top = y + 'px';
+      await wait(720);
+      if (f.animate) f.animate([{ transform: 'scale(1)' }, { transform: 'scale(.72)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+      const ring = document.createElement('span');
+      ring.className = 'ring'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
+      box.appendChild(ring);
+      if (ring.animate) ring.animate([{ transform: 'scale(.5)', opacity: .95 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => ring.remove();
+      else setTimeout(() => ring.remove(), 650);
+      await wait(240);
+    };
+    const pane = p => { menu.classList.toggle('left', p === 'sites'); sites.classList.toggle('off', p !== 'sites'); mt.textContent = p === 'sites' ? 'Your URLs' : 'SafeBrowser'; };
+    const set = (n, text) => { el.dataset.s = n; cap.textContent = text; };
     loop(el, async () => {
-      el.classList.remove('pick'); f.classList.remove('on'); set(0, 'You are reading a page in Safari.'); await wait(1600);
+      f.style.transition = 'none'; f.style.left = '62%'; leave(); void f.offsetWidth; f.style.transition = '';
+      pane('menu'); set(0, 'You are reading a page in Safari.'); await wait(1500);
       cap.textContent = 'Tap the Share button…'; await tap('.ishare');
-      set(1, 'The Share sheet opens.'); await wait(900);
-      cap.textContent = 'Tap SafeBrowser.'; point('.ia.sb'); await wait(700);
-      el.classList.add('pick'); f.classList.add('down'); await wait(180); f.classList.remove('down'); await wait(250);
-      f.classList.remove('on'); el.classList.remove('pick');
-      set(2, 'SafeBrowser opens and saves the site. Only the domain is kept: britannica.com.'); await wait(2600);
-      set(3, 'Done: "URL saved successfully".'); await wait(4000);
+      set(1, '…then tap SafeBrowser.'); await wait(700);
+      await tap('.ia.sb i'); leave();
+      set(2, 'URL saved successfully. Only the domain is kept: britannica.com.'); await wait(2600);
+      set(3, 'SafeBrowser opens with its home menu.'); await wait(1300);
+      await tap('.mrow[data-t=urls]'); leave();
+      pane('sites'); set(4, 'SquareOpener shows the new site, britannica.com, at number 5.'); await wait(4200);
     });
   }
 
@@ -581,7 +596,7 @@ if (still) {
   document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
   document.querySelectorAll('.hcmp').forEach(c => { c.dataset.s = 4; });
   document.querySelectorAll('.ccmp').forEach(c => { c.dataset.s = 5; });
-  document.querySelectorAll('[data-demo=instant]').forEach(d => { d.dataset.s = 3; d.querySelector('.fo-caption').textContent = 'Shared from Safari to SafeBrowser: "URL saved successfully". Only the domain, britannica.com, is saved.'; });
+  document.querySelectorAll('[data-demo=instant]').forEach(d => { d.dataset.s = 4; d.querySelector('[data-p=menu]').classList.add('left'); d.querySelector('[data-p=sites]').classList.remove('off'); d.querySelector('.mt').textContent = 'Your URLs'; d.querySelector('.fo-caption').textContent = 'Shared from Safari: URL saved successfully, and SquareOpener shows britannica.com at number 5.'; });
   document.querySelectorAll('[data-demo=cloud] .fo-caption').forEach(c => { c.textContent = 'Same result for you, but only the typical app hands your data to its maker.'; });
   document.querySelectorAll('.palert').forEach(a => a.classList.add('on'));
   document.querySelectorAll('.pdone span').forEach(d => d.classList.add('ok'));
