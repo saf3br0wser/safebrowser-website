@@ -488,15 +488,19 @@ document.querySelectorAll('[data-demo]').forEach(el => {
   }
 
   if (kind === 'instant') {
-    const cap = el.querySelector('.fo-caption');
-    const step = (n, text) => { el.dataset.s = n; cap.textContent = text; };
+    const box = el.querySelector('.isaf'), f = el.querySelector('.ifng'), cap = el.querySelector('.fo-caption');
+    const point = sel => { const t = el.querySelector(sel).getBoundingClientRect(), b = box.getBoundingClientRect(); f.style.transform = `translate(${t.left - b.left + t.width / 2}px,${t.top - b.top + t.height / 2}px)`; };
+    const tap = async sel => { point(sel); f.classList.add('on'); await wait(700); f.classList.add('down'); await wait(180); f.classList.remove('down'); await wait(120); };
+    const set = (n, text) => { el.dataset.s = n; if (text) cap.textContent = text; };
     loop(el, async () => {
-      step(0, 'You are reading a page in Safari.'); await wait(1600);
-      step(1, 'Tap the Share button…'); await wait(1300);
-      step(2, '…and the Share sheet opens.'); await wait(1000);
-      step(3, 'Pick SafeBrowser Instant.'); await wait(1400);
-      step(4, 'SafeBrowser gets the whole address, britannica.com/science/photosynthesis…'); await wait(1900);
-      step(5, '…keeps only the domain, britannica.com, and adds it to Your URLs.'); await wait(4000);
+      el.classList.remove('pick'); f.classList.remove('on'); set(0, 'You are reading a page in Safari.'); await wait(1600);
+      cap.textContent = 'Tap the Share button…'; await tap('.ishare');
+      set(1, 'The Share sheet opens.'); await wait(900);
+      cap.textContent = 'Tap SafeBrowser.'; point('.ia.sb'); await wait(700);
+      el.classList.add('pick'); f.classList.add('down'); await wait(180); f.classList.remove('down'); await wait(250);
+      f.classList.remove('on'); el.classList.remove('pick');
+      set(2, 'SafeBrowser opens and saves the site. Only the domain is kept: britannica.com.'); await wait(2600);
+      set(3, 'Done: "URL saved successfully".'); await wait(4000);
     });
   }
 
@@ -577,7 +581,7 @@ if (still) {
   document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
   document.querySelectorAll('.hcmp').forEach(c => { c.dataset.s = 4; });
   document.querySelectorAll('.ccmp').forEach(c => { c.dataset.s = 5; });
-  document.querySelectorAll('[data-demo=instant]').forEach(d => { d.dataset.s = 5; d.querySelector('.fo-caption').textContent = 'Shared from Safari: only the domain, britannica.com, is added to Your URLs.'; });
+  document.querySelectorAll('[data-demo=instant]').forEach(d => { d.dataset.s = 3; d.querySelector('.fo-caption').textContent = 'Shared from Safari to SafeBrowser: "URL saved successfully". Only the domain, britannica.com, is saved.'; });
   document.querySelectorAll('[data-demo=cloud] .fo-caption').forEach(c => { c.textContent = 'Same result for you, but only the typical app hands your data to its maker.'; });
   document.querySelectorAll('.palert').forEach(a => a.classList.add('on'));
   document.querySelectorAll('.pdone span').forEach(d => d.classList.add('ok'));
