@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SafeBrowser Features</title>
-<meta name="claude:search" content="Features page of SafeBrowser with one animated demo per tool: saved-site list with checks, typed search, trending bars, app switching, profile picker and the square view that closes with a tap outside.">
-<meta name="description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, FastOpener and the square view, plus previews of Trending URLs and Profiles from 6.0.">
+<meta name="claude:search" content="Features page of SafeBrowser with one animated demo per tool: saved-site list with checks, typed search, SafeBrowser Instant saving a site from the Safari Share sheet (domain only), trending bars, app switching, profile picker and the square view that closes with a tap outside.">
+<meta name="description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, FastOpener and the square view, plus previews of SafeBrowser Instant, Trending URLs and Profiles from 6.0.">
 <meta property="og:title" content="SafeBrowser Features">
-<meta property="og:description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, FastOpener and the square view, plus previews of Trending URLs and Profiles from 6.0.">
+<meta property="og:description" content="Every SafeBrowser feature with a live demo: SquareOpener, Express URLs, FastOpener and the square view, plus previews of SafeBrowser Instant, Trending URLs and Profiles from 6.0.">
 <meta name="theme-color" content="#F2F7F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1118" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=08ca8efc">
+<link rel="stylesheet" href="style.css?v=a28bf2f6">
 </head>
 <body>
 <header class="nav band">
   <a class="brand" href="index.html" aria-label="SafeBrowser home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a>
-  <nav aria-label="Main"><a href="index.html">Home</a><a href="features.html" aria-current=page>Features</a><a href="start.html">Get started</a><a href="versions.html">Versions</a><a href="privacy.html">Privacy</a><a href="help.html">Help</a></nav>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="features.html" aria-current=page>Features</a><a href="start.html">Get started</a><a href="versions.html">Versions</a><a href="privacy.html">Privacy</a><a href="help.html">Help</a><a href="contact.html">Contact</a></nav>
   <a class="btn small" href="download.html">Get it free</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
@@ -48,8 +48,20 @@
   </div>
 </section>
 
-<section class="band tint" id="express">
+<section class="band tint" id="instant">
   <div class="wrap feat flip">
+    <div class="rv">
+      <span class="kicker">Coming in 6.0</span>
+      <h2>SafeBrowser Instant <span class='soon'>6.0</span></h2>
+      <p class="sub">Coming in 6.0: found a good site in Safari? Tap Share, pick SafeBrowser Instant, and it's in Your URLs. No copying, no typing.</p>
+      <ul class="ticks"><li>Save from the Share button in Safari and other apps</li><li>Only the site's name is kept, for example britannica.com, never the full address</li><li>Lands straight in Your URLs, ready to open in the square</li></ul>
+    </div>
+    <div class="rv d1"><div class="demo idemo" data-demo="instant" aria-label="Demo: saving a site from the Safari Share sheet with SafeBrowser Instant; only the domain is kept"><div class="demo-head"><picture><source srcset="assets/icons/addurl-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/icons/addurl.png" alt="" loading="lazy"></picture><span>SafeBrowser Instant</span></div><div class="iscr"><div class="ibar"><span>britannica.com</span></div><div class="ipage"><i class="h"></i><i></i><i></i><i class="s"></i><i class="img"></i></div><div class="itool"><span class="ishare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M7 11H6a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 18 11h-1"/></svg></span></div><div class="isheet"><b>Share</b><div class="iapps"><span class="ia"><i style="background:#30C963">M</i>Messages</span><span class="ia"><i style="background:#1E88E5">@</i>Mail</span><span class="ia"><i style="background:#F5C400">N</i>Notes</span><span class="ia sb"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></i>SafeBrowser Instant</span></div></div><div class="itoast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><small>Saved to Your URLs</small><b><span class="idom">britannica.com</span><span class="ipath">/science/photosynthesis</span></b></span></div></div><ul class="urls ilist"><li><span class="num">4</span><span class="u">duolingo.com</span><span class="st"></span></li><li class="inew"><span class="num">5</span><span class="u">britannica.com</span><span class="st"></span></li></ul><p class="fo-caption">You are reading a page in Safari.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="express">
+  <div class="wrap feat">
     <div class="rv">
       <span class="kicker">Quick look</span>
       <h2>Express URLs</h2>
@@ -62,8 +74,8 @@
   </div>
 </section>
 
-<section class="band" id="trending">
-  <div class="wrap feat">
+<section class="band tint" id="trending">
+  <div class="wrap feat flip">
     <div class="rv">
       <span class="kicker">Coming in 6.0</span>
       <h2>Trending URLs <span class='soon'>6.0</span></h2>
@@ -77,8 +89,8 @@
   </div>
 </section>
 
-<section class="band tint" id="fastopener">
-  <div class="wrap feat flip">
+<section class="band" id="fastopener">
+  <div class="wrap feat">
     <div class="rv">
       <span class="kicker">Jump back</span>
       <h2>FastOpener</h2>
@@ -92,8 +104,8 @@
   </div>
 </section>
 
-<section class="band" id="profiles">
-  <div class="wrap feat">
+<section class="band tint" id="profiles">
+  <div class="wrap feat flip">
     <div class="rv">
       <span class="kicker">Coming in 6.0</span>
       <h2>Profiles <span class='soon'>6.0</span></h2>
@@ -106,8 +118,8 @@
   </div>
 </section>
 
-<section class="band tint" id="square">
-  <div class="wrap feat flip">
+<section class="band" id="square">
+  <div class="wrap feat">
     <div class="rv">
       <span class="kicker">Quick exit</span>
       <h2>The square view</h2>
@@ -128,7 +140,7 @@
 <footer class="band foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><span>SafeBrowser</span></a><p>A browser built from Apple Shortcuts.<br>Created by SlushHryha.</p></div>
-    <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="start.html">Get started</a></li><li><a href="versions.html">Versions</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="help.html">Help</a></li></ul>
+    <ul><li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li><li><a href="start.html">Get started</a></li><li><a href="versions.html">Versions</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
     <ul>
       <li><a href="mailto:info@safebrowser.website">info@safebrowser.website</a></li>
       <li><a href="https://wiki.safebrowser.website">SafeBrowser Wiki</a></li>
@@ -138,6 +150,6 @@
     <p class="legal">© 2026 SafeBrowser. Not affiliated with, endorsed by or connected to Apple Inc. Apple, iPhone, iPad, iOS, iPadOS, iCloud and Shortcuts are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<script src="site.js?v=bc96fc3f"></script>
+<script src="site.js?v=250b8dfc"></script>
 </body>
 </html>

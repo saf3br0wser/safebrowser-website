@@ -487,6 +487,19 @@ document.querySelectorAll('[data-demo]').forEach(el => {
     });
   }
 
+  if (kind === 'instant') {
+    const cap = el.querySelector('.fo-caption');
+    const step = (n, text) => { el.dataset.s = n; cap.textContent = text; };
+    loop(el, async () => {
+      step(0, 'You are reading a page in Safari.'); await wait(1600);
+      step(1, 'Tap the Share button…'); await wait(1300);
+      step(2, '…and the Share sheet opens.'); await wait(1000);
+      step(3, 'Pick SafeBrowser Instant.'); await wait(1400);
+      step(4, 'SafeBrowser gets the whole address, britannica.com/science/photosynthesis…'); await wait(1900);
+      step(5, '…keeps only the domain, britannica.com, and adds it to Your URLs.'); await wait(4000);
+    });
+  }
+
   if (kind === 'cloud') {
     const cmp = el.querySelector('.ccmp'), steps = [...el.querySelectorAll('.hsteps li')], cap = el.querySelector('.fo-caption');
     const step = (n, si, text) => { cmp.dataset.s = n; steps.forEach((li, k) => li.classList.toggle('on', k === si)); cap.textContent = text; };
@@ -564,6 +577,7 @@ if (still) {
   document.querySelectorAll('[data-demo=urls] .urls li').forEach(r => r.classList.add(r.dataset.bad ? 'bad' : 'ok'));
   document.querySelectorAll('.hcmp').forEach(c => { c.dataset.s = 4; });
   document.querySelectorAll('.ccmp').forEach(c => { c.dataset.s = 5; });
+  document.querySelectorAll('[data-demo=instant]').forEach(d => { d.dataset.s = 5; d.querySelector('.fo-caption').textContent = 'Shared from Safari: only the domain, britannica.com, is added to Your URLs.'; });
   document.querySelectorAll('[data-demo=cloud] .fo-caption').forEach(c => { c.textContent = 'Same result for you, but only the typical app hands your data to its maker.'; });
   document.querySelectorAll('.palert').forEach(a => a.classList.add('on'));
   document.querySelectorAll('.pdone span').forEach(d => d.classList.add('ok'));
@@ -625,5 +639,38 @@ if (still) {
     const link = box.querySelector('.dls[data-s="desktop"] a.txtlink').href;
     try { await navigator.clipboard.writeText(link); copy.textContent = 'Link copied'; }
     catch (e) { window.prompt('Copy this link:', link); }
+  });
+})();
+
+/* contact page: email helper (builds a mailto link, sends nothing itself) */
+(() => {
+  const form = document.getElementById('kform');
+  if (!form) return;
+  const ua = navigator.userAgent;
+  const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  const isIPad = /iPad/.test(ua) || touchMac, isIPhone = !isIPad && /iPhone|iPod/.test(ua);
+  let dev = 'Unknown device';
+  if (isIPad || isIPhone) {
+    const name = isIPad ? 'iPad' : 'iPhone', os = isIPad ? 'iPadOS' : 'iOS';
+    let m = !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) && ua.match(/Version\/(\d+)(?:\.(\d+))?/);
+    let v = m ? m[1] + (m[2] && m[2] !== '0' ? '.' + m[2] : '') : '';
+    if (!v && !touchMac) { m = ua.match(/OS (\d+)[_.](\d+)/); if (m && !(+m[1] === 18 && +m[2] >= 6)) v = m[1] + (m[2] !== '0' ? '.' + m[2] : ''); }
+    dev = v ? `${name}, ${os} ${v}` : `${name} (${os} version unknown)`;
+  } else if (/Android/i.test(ua)) dev = 'Android device';
+  else if (/Windows/.test(ua)) dev = 'Windows PC';
+  else if (/Macintosh/.test(ua)) dev = 'Mac';
+  else if (/CrOS/.test(ua)) dev = 'Chromebook';
+  else if (/Linux|X11/.test(ua)) dev = 'Linux computer';
+  document.getElementById('kdev').textContent = dev;
+  const msg = document.getElementById('kmsg');
+  msg.addEventListener('input', () => msg.classList.remove('bad'));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = msg.value.trim();
+    if (!text) { msg.classList.add('bad'); msg.focus(); return; }
+    const topic = (form.querySelector('input[name=topic]:checked') || {}).value || 'Question';
+    const ver = document.getElementById('kver').value;
+    const body = `${text}\n\n---\nDevice: ${dev}\nSafeBrowser version: ${ver}\n`;
+    location.href = 'mailto:info@safebrowser.website?subject=' + encodeURIComponent(`SafeBrowser: ${topic}`) + '&body=' + encodeURIComponent(body);
   });
 })();
