@@ -693,3 +693,75 @@ if (still) {
     location.href = 'mailto:info@safebrowser.website?subject=' + encodeURIComponent(`SafeBrowser: ${topic}`) + '&body=' + encodeURIComponent(body);
   });
 })();
+
+/* website events: seasonal themes switched in the admin page (Events tab) and stored in events.json.
+   Preview without switching: ?event=christmas (or ?event=none to hide it). */
+(() => {
+  const root = document.documentElement;
+  const force = new URLSearchParams(location.search).get('event');
+  const TREE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 3.6h-1.2L16 10h-1.6l3.6 5H13v3h-2v-3H6l3.6-5H8l3.2-4.4H10z" fill="#7BE0A0"/><circle cx="12" cy="2.6" r="1.3" fill="#FFD54A"/><circle cx="10" cy="9" r=".9" fill="#FF6B6B"/><circle cx="14.2" cy="12.6" r=".9" fill="#FFD54A"/><rect x="11" y="18" width="2" height="3.5" rx=".5" fill="#C9A27A"/></svg>';
+  const HAT = '<svg class="xhat" viewBox="0 0 30 26" aria-hidden="true"><path d="M3 20C6 9 13 3 21 4c3 .4 5 3 4.6 6.5-.2 1.8-1.4 2.2-2.4.8C21 8.5 18 8.6 16.5 11L12 19z" fill="#D6202F"/><rect x="1" y="18" width="18" height="6" rx="3" fill="#fff"/><circle cx="24.8" cy="12.4" r="3.2" fill="#fff"/></svg>';
+  let on = false, raf = 0, bar = null, canvas = null, onVis = null, onSize = null;
+  function start() {
+    on = true; root.classList.add('ev-christmas');
+    document.querySelectorAll('.brand').forEach(b => { if (!b.querySelector('.xhat')) b.insertAdjacentHTML('afterbegin', HAT); });
+    if (sessionStorage.getItem('sbXbar') !== 'closed') {
+      bar = document.createElement('div'); bar.className = 'xbar'; bar.setAttribute('role', 'note');
+      bar.innerHTML = TREE + '<span><b>Merry Christmas from SafeBrowser!</b> Happy holidays and a safe new year.</span><button type="button" aria-label="Close the Christmas banner">×</button>';
+      bar.querySelector('button').onclick = () => { sessionStorage.setItem('sbXbar', 'closed'); bar.remove(); bar = null; };
+      document.body.prepend(bar);
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    canvas = document.createElement('canvas'); canvas.className = 'xsnow'; canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, flakes = [];
+    const dark = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    onSize = () => {
+      const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(Math.min(90, W * H / 16000));
+      while (flakes.length < n) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, s: .35 + Math.random() * .9, p: Math.random() * 6.3 });
+      flakes.length = n;
+    };
+    onSize(); addEventListener('resize', onSize);
+    let last = performance.now();
+    const tick = now => {
+      const dt = Math.min(50, now - last) / 16.7; last = now;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = dark() ? 'rgba(255,255,255,.85)' : 'rgba(150,185,210,.8)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        f.y += f.s * dt; f.p += .015 * dt; f.x += Math.sin(f.p) * .4 * dt;
+        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
+        ctx.moveTo(f.x + f.r, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.283);
+      }
+      ctx.fill();
+      raf = requestAnimationFrame(tick);
+    };
+    onVis = () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    document.addEventListener('visibilitychange', onVis);
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    on = false; root.classList.remove('ev-christmas');
+    document.querySelectorAll('.xhat').forEach(h => h.remove());
+    if (bar) { bar.remove(); bar = null; }
+    cancelAnimationFrame(raf);
+    if (canvas) { canvas.remove(); canvas = null; }
+    if (onSize) removeEventListener('resize', onSize);
+    if (onVis) document.removeEventListener('visibilitychange', onVis);
+  }
+  const apply = ev => {
+    const want = force ? force === 'christmas' : !!(ev && ev.christmas && ev.christmas.on);
+    if (want && !on) start(); else if (!want && on) stop();
+  };
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem('sbEvents') || 'null'); } catch (e) {}
+  apply(cached);
+  fetch('events.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(ev => { if (!ev) return; try { localStorage.setItem('sbEvents', JSON.stringify(ev)); } catch (e) {} apply(ev); })
+    .catch(() => {});
+})();
