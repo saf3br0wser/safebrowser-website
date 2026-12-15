@@ -913,14 +913,3 @@ html.intro body{touch-action:none}
 .kform .btn{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:600}
 .kfine{margin:0;font-size:13.5px;color:var(--muted)}
 
-/* website events: Christmas (switched on/off in the admin page via events.json) */
-.xbar{position:relative;z-index:21;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 52px 12px;background:linear-gradient(90deg,#0E4A2C,#14633A 50%,#0E4A2C);color:#fff;font-size:15px;font-weight:500;text-align:center;box-shadow:inset 0 -3px 0 #C8102E}
-.xbar svg{flex:none;width:22px;height:22px}
-.xbar b{font-weight:700}
-.xbar button{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer}
-.xbar button:hover{background:rgba(255,255,255,.22)}
-@media (max-width:600px){.xbar{font-size:13.5px;padding:9px 48px 11px 14px;justify-content:flex-start;text-align:left}}
-.ev-christmas .brand{position:relative}
-.xhat{position:absolute;left:-8px;top:-11px;width:30px;height:26px;transform:rotate(-20deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-.xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-.ev-christmas .kicker::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.45em;border-radius:50%;background:#C8102E;vertical-align:.08em}
