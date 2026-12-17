@@ -694,3 +694,28 @@ if (still) {
   });
 })();
 
+
+/* download count: one anonymous event per tap on a download link (no cookie, no stored ID,
+   person profiles off; PostHog keeps only the country and drops the IP). Skipped with Do Not Track / GPC. */
+(() => {
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  const send = (button) => {
+    const box = document.getElementById('dlbox');
+    const body = JSON.stringify({
+      token: 'phc_re4K5edx9dj8Yj3UKB52SbWi7E7rqhtEAjJPJqrBAM7Q',
+      event: 'website_download_clicked',
+      distinct_id: 'web-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)),
+      properties: { button, page: location.pathname, device: box ? box.dataset.state || '' : '', $process_person_profile: false }
+    });
+    const url = 'https://eu.i.posthog.com/i/v0/e/';
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))))
+        fetch(url, { method: 'POST', body, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } });
+    } catch (e) { /* counting must never block the download */ }
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href*="icloud.com/shortcuts/"]');
+    if (a) return send(a.classList.contains('txtlink') ? 'open_link' : /anyway/i.test(a.textContent) ? 'download_anyway' : 'download');
+    if (e.target.closest && e.target.closest('#copyLink')) send('copy_link');
+  }, true);
+})();
